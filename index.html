@@ -1,0 +1,1614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Links carry secrets (?player=, ?admin=): never send them to other sites in the Referer header. -->
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#160c1d">
+<title>Miss France 2027 · Watch Party</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #160c1d;
+    --bg2: #21122b;
+    --card: #2a1836;
+    --card2: #352043;
+    --line: rgba(255, 255, 255, .09);
+    --text: #f7eef6;
+    --muted: #b9a5bf;
+    --gold: #e9c46a;
+    --gold2: #f6dfa0;
+    --rose: #ff5c8a;
+    --good: #4fd18b;
+    --bad: #ff5a5f;
+    --radius: 16px;
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.4 var(--sans); }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(255, 92, 138, .16), transparent 60%),
+      radial-gradient(900px 500px at 110% 0%, rgba(233, 196, 106, .12), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; padding: 0; }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spacing: .01em; }
+  h2 { font-size: 1.2rem; }
+  h3 { font-size: 1.05rem; }
+  small, .muted { color: var(--muted); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px calc(140px + env(safe-area-inset-bottom, 0px)); }
+  .wrap.wide { max-width: 1200px; }
+
+  /* ---------- top bar ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 10px; justify-content: space-between;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+    background: rgba(22, 12, 29, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { font-family: var(--serif); font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
+  .brand em { font-style: normal; color: var(--gold); }
+  .who { display: flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; }
+  .who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crowd { display: grid; gap: 6px; }
+  .crow { display: grid; grid-template-columns: 1.6em 34px minmax(0, 1fr) minmax(40px, 22%) auto 1.8em; gap: 8px; align-items: center; }
+  .crow .cr { color: var(--muted); text-align: right; font-weight: 700; }
+  .crow .ph { width: 34px; height: 34px; border-radius: 8px; overflow: hidden; }
+  .crow .ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .crow .nm { min-width: 0; display: flex; flex-direction: column; }
+  .crow .nm b, .crow .nm small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crow .bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .crow .bar i { display: block; height: 100%; background: var(--gold2, #e8c36a); }
+  .crow .v { font-weight: 700; white-space: nowrap; min-width: 3.2ch; text-align: right; font-variant-numeric: tabular-nums; }
+  .crowd-sub { margin: -4px 0 8px; font-size: .85em; }
+  .cgrid { display: grid; grid-template-columns: 34px minmax(0, 1fr) repeat(5, minmax(2.6em, 3.2em)); gap: 4px 6px; align-items: center; }
+  .cgrid .ph { width: 34px; height: 34px; border-radius: 8px; overflow: hidden; }
+  .cgrid .ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .cgrid .nm { min-width: 0; display: flex; flex-direction: column; }
+  .cgrid .nm b, .cgrid .nm small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cgrid.hd .ph { height: auto; }
+  .cgrid .ch { text-align: center; color: var(--muted); font-weight: 700; font-size: .85em; }
+  .cgrid .cell { text-align: center; padding: 6px 0; border-radius: 6px; font-variant-numeric: tabular-nums; font-size: .9em;
+    background: rgba(232, 195, 106, calc(var(--a) * .55)); border: 2px solid transparent; }
+  .cgrid .cell.best { font-weight: 800; }
+  .cgrid .cell.hit { border-color: #4ade80; background: rgba(74, 222, 128, .28); }
+  @media (max-width: 520px) { .cgrid { grid-template-columns: minmax(0, 1fr) repeat(5, minmax(2.4em, 3em)); } .cgrid .ph { display: none; } }
+  .cgrid.done .nm b { color: #4ade80; }
+  .crow .mk { text-align: center; font-weight: 800; }
+  .crow .ok { color: var(--good); }
+  .card.blocked { opacity: .3; filter: grayscale(.7); cursor: not-allowed; }
+  .checks { max-height: 40vh; overflow: auto; display: grid; gap: 4px; }
+  .checks label { display: flex; gap: 8px; align-items: center; }
+  .langs { display: inline-flex; gap: 2px; flex: none; }
+  .langs button { background: none; border: 1px solid transparent; color: inherit; font: inherit; font-size: .72rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; opacity: .55; cursor: pointer; }
+  .langs button.on { opacity: 1; border-color: currentColor; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px rgba(79, 209, 139, .18); flex: none; }
+  .dot.off { background: var(--bad); box-shadow: 0 0 0 3px rgba(255, 90, 95, .2); }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .02em; background: var(--card2); border: 1px solid var(--line); white-space: nowrap; }
+  .chip.gold { background: rgba(233, 196, 106, .15); color: var(--gold2); border-color: rgba(233, 196, 106, .35); }
+  .chip.red { background: rgba(255, 90, 95, .14); color: #ffb3b5; border-color: rgba(255, 90, 95, .4); }
+  .chip.green { background: rgba(79, 209, 139, .13); color: #a9f0c8; border-color: rgba(79, 209, 139, .35); }
+
+  .panel { background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .row.between { justify-content: space-between; }
+  .stack > * + * { margin-top: 10px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 16px; border-radius: 12px; font-weight: 700; background: var(--card2); border: 1px solid var(--line); transition: transform .08s, background .2s, opacity .2s; }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: linear-gradient(135deg, var(--rose), #c43a7a); border-color: transparent; color: #fff; box-shadow: 0 6px 20px rgba(255, 92, 138, .3); }
+  .btn.gold { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #2a1836; border-color: transparent; }
+  .btn.ghost { background: transparent; }
+  .btn.danger { background: rgba(255, 90, 95, .14); border-color: rgba(255, 90, 95, .45); color: #ffc2c4; }
+  .btn.confirming { background: var(--bad) !important; color: #fff !important; border-color: transparent; animation: pulse 1s infinite; }
+  .btn[disabled] { opacity: .4; pointer-events: none; }
+  .btn.sm { min-height: 34px; padding: 6px 12px; font-size: .85rem; border-radius: 10px; }
+  .btn.big { min-height: 56px; font-size: 1.05rem; padding: 12px 22px; }
+  @keyframes pulse { 50% { opacity: .75; } }
+
+  .banner { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-weight: 600; display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); background: var(--card); }
+  .banner.lock { background: rgba(255, 90, 95, .12); border-color: rgba(255, 90, 95, .4); color: #ffd0d2; }
+  .banner.open { background: rgba(79, 209, 139, .1); border-color: rgba(79, 209, 139, .35); color: #c8f5dc; }
+  .banner.final { background: rgba(233, 196, 106, .12); border-color: rgba(233, 196, 106, .4); color: var(--gold2); }
+
+  /* ---------- score card ---------- */
+  .scorecard { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+  .score { font-family: var(--serif); font-size: 3.2rem; font-weight: 800; line-height: 1; color: var(--gold2); }
+  .score.neg { color: var(--bad); }
+  .score-meta { display: flex; flex-direction: column; gap: 4px; }
+  .score-meta b { color: var(--text); }
+
+  /* ---------- picks / slots ---------- */
+  .slots { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .slot { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; border-radius: 14px; background: var(--card2); border: 2px solid transparent; transition: border-color .15s, box-shadow .15s, transform .15s; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .slot.sel { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(233, 196, 106, .18); }
+  .slot.elim { border-color: var(--bad); background: linear-gradient(90deg, rgba(255, 90, 95, .16), var(--card2) 60%); }
+  .slot.dragging { transform: scale(1.03); box-shadow: 0 12px 30px rgba(0, 0, 0, .5); z-index: 5; border-color: var(--rose); }
+  .slot .rk { flex: none; width: 24px; text-align: center; font-family: var(--serif); font-weight: 800; font-size: 1.5rem; color: var(--gold); }
+  .slot:first-child .rk::before { content: "👑"; display: block; font-size: .8rem; line-height: 1; }
+  .slot .ph { flex: none; width: 52px; height: 66px; border-radius: 10px; overflow: hidden; background: var(--card); }
+  .slot .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+  .slot .ph.empty { display: grid; place-items: center; border: 2px dashed rgba(255, 255, 255, .2); color: var(--muted); font-size: 1.4rem; }
+  .slot .info { flex: 1; min-width: 0; }
+  .slot .nm { font-weight: 700; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .slot .sub { font-size: .8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+  .tag { font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 6px; background: rgba(255, 255, 255, .08); }
+  .tag.red { background: var(--bad); color: #fff; }
+  .tag.new { background: rgba(255, 92, 138, .2); color: #ffb6cb; }
+  .tag.mv { background: rgba(233, 196, 106, .18); color: var(--gold2); }
+  .tag.ok { background: rgba(79, 209, 139, .2); color: #a9f0c8; }
+  .ctl { flex: none; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; align-items: center; }
+  .ctl .handle { grid-column: 2; grid-row: 1 / span 2; }
+  .ctl .ib { width: 30px; height: 30px; font-size: .8rem; }
+  .ib { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: var(--muted); font-size: 1rem; }
+  .ib:active { background: rgba(255, 255, 255, .08); }
+  .ib[disabled] { opacity: .25; }
+  .handle { width: 34px; height: 44px; display: grid; place-items: center; color: var(--muted); touch-action: none; cursor: grab; font-size: 1.2rem; }
+  .hint { font-size: .78rem; color: var(--gold2); margin-top: 2px; }
+
+  /* ---------- candidate grid ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 12px; }
+  .card { position: relative; border-radius: 14px; overflow: hidden; background: var(--card2); text-align: left; border: 2px solid transparent; transition: transform .1s, border-color .15s, opacity .2s; }
+  .card:active { transform: scale(.97); }
+  .card .img { aspect-ratio: 3 / 4; background: var(--card); }
+  .card .img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  .card .cap { padding: 6px 8px 8px; }
+  .card .cap b { display: block; font-size: .8rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .cap small { display: block; font-size: .7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .badge { position: absolute; top: 6px; left: 6px; min-width: 28px; height: 28px; padding: 0 7px; border-radius: 999px; display: grid; place-items: center; font-weight: 800; font-size: .85rem; background: var(--gold); color: #2a1836; box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+  .card.picked { border-color: var(--gold); }
+  .card.on { border-color: var(--good); }
+  .card.on .badge { background: var(--good); }
+  .card.ranked { border-color: var(--rose); }
+  .card.ranked .badge { background: var(--rose); color: #fff; }
+  .card.out { opacity: .35; filter: grayscale(.8); }
+  .card.dim { opacity: .45; }
+
+  /* ---------- save bar ---------- */
+
+  /* ---------- tables / leaderboard ---------- */
+  .lb { width: 100%; border-collapse: collapse; }
+  .lb td, .lb th { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  .lb th { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+  .lb .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .lb tr.me td { background: rgba(233, 196, 106, .08); }
+  .neg { color: var(--bad); }
+  .scroll-x { overflow-x: auto; }
+
+  .tabs { display: flex; gap: 6px; padding: 10px 16px 0; max-width: 1200px; margin: 0 auto; overflow-x: auto; }
+  .tab { padding: 10px 16px; border-radius: 12px 12px 0 0; font-weight: 700; color: var(--muted); border-bottom: 2px solid transparent; }
+  .tab.on { color: var(--text); border-bottom-color: var(--rose); }
+
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); flex: 1 1 140px; }
+  .field input, .field select, .inp { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 42px; color: var(--text); width: 100%; }
+  .field input:focus, .field select:focus, .inp:focus { outline: 2px solid var(--rose); outline-offset: 0; }
+  details.panel > summary { cursor: pointer; font-family: var(--serif); font-weight: 700; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; }
+  details.panel > summary::after { content: "▾"; color: var(--muted); }
+  details.panel[open] > summary::after { content: "▴"; }
+  details.panel > summary::-webkit-details-marker { display: none; }
+
+  .ptable { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .ptable td, .ptable th { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; text-align: left; }
+  .ptable th { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .thumbs { display: flex; gap: 3px; }
+  .thumbs .t { position: relative; width: 28px; height: 36px; border-radius: 6px; overflow: hidden; background: var(--card); flex: none; }
+  .thumbs .t img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  .thumbs .t.x { outline: 2px solid var(--bad); outline-offset: -2px; }
+  .thumbs .t.x img { opacity: .45; }
+  .thumbs .t i { position: absolute; bottom: 0; right: 0; font-style: normal; font-size: .6rem; font-weight: 800; background: rgba(0, 0, 0, .7); padding: 0 3px; border-top-left-radius: 4px; }
+
+  .ranklist { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+  .ranklist li { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 10px; background: var(--card2); }
+  .ranklist li .p { width: 64px; font-weight: 800; color: var(--gold2); flex: none; }
+  .ranklist li .ph { width: 32px; height: 40px; border-radius: 6px; overflow: hidden; flex: none; background: var(--card); }
+  .ranklist li .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+
+  .modal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .6); display: grid; place-items: center; padding: 16px; }
+  .modal { width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+
+  #toast { position: fixed; left: 50%; bottom: calc(110px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(20px); z-index: 60; background: #fff; color: #21122b; font-weight: 700; padding: 10px 16px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); text-align: center; }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #toast.err { background: var(--bad); color: #fff; }
+
+  .center { min-height: 80vh; display: grid; place-items: center; text-align: center; padding: 24px 16px; }
+  .crown { font-size: 3rem; }
+
+  /* ---------- TV ---------- */
+  .tv { min-height: 100vh; padding: clamp(12px, 2vw, 32px); display: flex; flex-direction: column; gap: clamp(12px, 1.6vw, 24px); }
+  .tv-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .tv-title { font-family: var(--serif); font-weight: 800; font-size: clamp(1.6rem, 3.4vw, 3.4rem); line-height: 1.05; }
+  .tv-title em { font-style: normal; color: var(--gold); }
+  .tv-sub { font-size: clamp(.9rem, 1.3vw, 1.3rem); color: var(--muted); margin-top: 4px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .tv-sub .chip { font-size: clamp(.8rem, 1.1vw, 1.1rem); padding: 6px 14px; }
+  .pot { text-align: right; }
+  .pot .v { font-family: var(--serif); font-weight: 800; color: var(--gold2); font-size: clamp(2rem, 4.5vw, 4.6rem); line-height: 1; }
+  .pot small { display: block; font-size: clamp(.8rem, 1.1vw, 1.15rem); margin-top: 4px; }
+  .tv-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(12px, 1.6vw, 28px); align-items: start; }
+  @media (max-width: 900px) { .tv-body { grid-template-columns: 1fr; } .pot { text-align: left; } }
+  .board { display: flex; flex-direction: column; gap: clamp(6px, .7vw, 10px); }
+  .brow { display: grid; grid-template-columns: clamp(40px, 4vw, 72px) minmax(0, 1fr) auto auto; gap: clamp(8px, 1.2vw, 20px); align-items: center; padding: clamp(8px, 1vw, 16px) clamp(10px, 1.3vw, 22px); border-radius: clamp(12px, 1.2vw, 20px); background: linear-gradient(90deg, var(--card2), var(--card)); border: 1px solid var(--line); transition: transform .4s; }
+  .brow.p1 { background: linear-gradient(90deg, rgba(233, 196, 106, .35), var(--card)); border-color: rgba(233, 196, 106, .6); }
+  .brow.p2 { background: linear-gradient(90deg, rgba(220, 220, 235, .2), var(--card)); }
+  .brow.p3 { background: linear-gradient(90deg, rgba(205, 127, 50, .25), var(--card)); }
+  .brow .rk { font-family: var(--serif); font-weight: 800; font-size: clamp(1.2rem, 2.4vw, 2.6rem); text-align: center; }
+  .brow .nm { font-weight: 800; font-size: clamp(1rem, 1.9vw, 2rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brow .nm small { font-weight: 600; font-size: .55em; margin-left: 8px; }
+  .brow .detail { font-size: clamp(.75rem, 1vw, 1.05rem); color: var(--muted); }
+  .brow .sc { font-family: var(--serif); font-weight: 800; font-size: clamp(1.4rem, 2.8vw, 3rem); text-align: right; min-width: 2.2em; font-variant-numeric: tabular-nums; }
+  .brow .pay { font-weight: 800; color: var(--good); font-size: clamp(.9rem, 1.5vw, 1.6rem); text-align: right; min-width: 3.6em; font-variant-numeric: tabular-nums; }
+  .brow .pay.zero { color: var(--muted); opacity: .5; }
+  .brow .thumbs .t { width: clamp(22px, 2.2vw, 40px); height: clamp(28px, 2.8vw, 52px); }
+  .aside h3 { font-size: clamp(1rem, 1.6vw, 1.7rem); margin-bottom: 10px; }
+  .mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(56px, 5.5vw, 96px), 1fr)); gap: 8px; }
+  .mini { position: relative; border-radius: 10px; overflow: hidden; background: var(--card2); aspect-ratio: 3 / 4; }
+  .mini img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  .mini span { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 4px 3px; font-size: clamp(.55rem, .75vw, .8rem); font-weight: 700; text-align: center; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .podium { display: flex; flex-direction: column; gap: 10px; }
+  .pod { display: flex; gap: 12px; align-items: center; padding: 8px; border-radius: 14px; background: var(--card2); }
+  .pod .ph { width: clamp(52px, 5vw, 90px); aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; flex: none; }
+  .pod .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  .pod .p { font-family: var(--serif); font-weight: 800; color: var(--gold2); font-size: clamp(1rem, 1.6vw, 1.8rem); }
+  .pod .n { font-weight: 800; font-size: clamp(.95rem, 1.4vw, 1.5rem); }
+  .pod.first { background: linear-gradient(135deg, rgba(233, 196, 106, .4), var(--card2)); }
+  .pod.first .ph { width: clamp(80px, 8vw, 150px); }
+  .pod.first .n { font-size: clamp(1.2rem, 2vw, 2.2rem); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+
+/* ================= CONFIG ================= */
+// Your Apps Script web app URL (Deploy → Manage deployments, ends with /exec). It's used when
+// the page is served over https (GitHub Pages); the local server (http) always uses its own /api.
+const API_URL = 'https://script.google.com/macros/s/AKfycbyVSwWFQA54obQz8zxWdvV96tu2W96euslFl-VIqx6UQC0XXT74s-zyE6GOQFJrjtJAyA/exec';
+const POLL_MS = 6000;
+// TV: every second while the admin enters results (turn closed), since each tap changes the
+// scores; every 5 s otherwise (only to notice the next phase); not at all after the final.
+const TV_POLL_MS = { live: 1000, between: 5000 };
+function tvPollMs() {
+  const st = S.data && S.data.state;
+  if (!st) return TV_POLL_MS.between;
+  if (st.phase === 'CLOSED') return TV_POLL_MS.live;
+  if (st.phase === 'FINAL') return 0;
+  return TV_POLL_MS.between;
+}
+
+/* ================= BOOT ================= */
+const qs = new URLSearchParams(location.search);
+const API = qs.get('api') || (location.protocol === 'https:' && API_URL) || '/api';
+const PAGE_URL = location.origin + location.pathname;
+// Every page needs its own secret in the URL; a bare URL reveals nothing.
+const MODE = qs.get('admin') ? 'admin'
+  : qs.get('manage') ? 'manage'
+  : qs.get('player') ? 'player'
+  : qs.get('tv') ? 'tv'
+  : qs.get('join') ? 'join'
+  : qs.get('approve') ? 'approve'
+  : 'landing';
+const AUTH = MODE === 'admin' ? { key: qs.get('admin') }
+  : MODE === 'manage' ? { manage: qs.get('manage') }
+  : MODE === 'tv' ? { party: qs.get('tv') }
+  : MODE === 'player' ? { player: qs.get('player') }
+  : MODE === 'join' ? { party: qs.get('join') }
+  : MODE === 'approve' ? { approve: qs.get('approve') }
+  : {};
+
+/* ================= I18N ================= */
+// Player-facing pages (landing, sign-up, player, TV) follow the viewer's language, kept on
+// this device only. The admin and approval pages stay in English.
+const LANGS = { fr: 'FR', de: 'DE', en: 'EN' };
+const T = {
+  en: {
+    brand_sub: 'Watch Party', live: 'Live connection', loading: 'Loading…',
+    err_title: 'This link isn’t working', err_text: 'Check you opened the whole link, or ask the host for a new one. Retrying automatically…',
+    landing_title: 'Miss France 2027 Watch Party', landing_text: 'Ask the host for your invitation link.',
+    join_title: 'Join the watch party', join_intro: 'Predict the Miss France 2027 results and climb the leaderboard.',
+    join_name: 'Name shown on the leaderboard', join_email: 'Email (to receive your personal link)',
+    join_send: 'Ask to join', join_sending: 'Sending…',
+    join_privacy: 'Your email is used once, to send your link, and is deleted when the host approves you. Your name is stored encrypted.',
+    join_done_title: 'Request sent', join_done_text: 'Once the host approves you, you’ll get an email at {email} with your personal link. You can close this page.',
+    join_fail: 'Couldn’t send your request. Check your email address and try again.',
+    generic_err: 'That didn’t work. Please try again.', net_err: 'Network error. Try again.',
+    turn: 'Turn {n}', chip_open: 'Open', chip_closed: '🔒 Closed', chip_wait: 'Waiting', chip_final: 'Final',
+    b_final: '🏆 Final results are in!',
+    b_wait_first: '⏳ The game starts with the show: the host opens the first turn when it’s time.',
+    b_results: '✅ Results are in: {correct} of your {total} picks went through (+{pts} pts). Next turn soon.',
+    b_results_none: '✅ Results are in. You had no picks this turn. Next turn soon.',
+    b_select: '✏️ Pick the {n} candidates you think go through. Order doesn’t matter: +{pts} per right pick. Picks close when the host says so.',
+    b_final_open: '✏️ Final turn: rank your Top 5. The closer each one finishes to where you put her, the more points. Picks close when the host says so.',
+    b_closed: '🔒 Picks are closed: results come in live as the host enters them.',
+    b_locked: '🔒 Picks are frozen for a moment.',
+    my_picks: 'My picks', the_candidates: 'The candidates', tap_to_pick: 'Tap to pick or unpick',
+    out: 'Out',
+    eliminated: 'Eliminated', up_to: 'up to +{n}', tap_here: 'Now tap a candidate below to put here ↓', empty: 'Empty',
+    move_up: 'Move up', move_down: 'Move down', drag: 'Drag to reorder',
+    official: 'Official ranking', still_in: 'Still in the race', pick_for: 'Pick for #{n}', tap_slot_then: 'Tap a slot, then a candidate',
+    leaderboard: 'Leaderboard', th_player: 'Player', th_points: 'Points', th_best: 'Best possible', th_score: 'Score',
+    pot_line: 'Pot {total} ({paid} paid × {buyin}), split {split} %.',
+    undo: 'Undo', save: 'Save picks', save_n: 'Save ({x}/{n})', saving: 'Saving…',
+    proj: 'Best possible score after saving: {score}',
+    saved_ok: '✓ Picks saved', saved_partial: '✓ {x} of {n} picks saved', pick_n: 'Pick {n} candidates', pick_top5: 'Rank your Top 5',
+    bar_hint: 'Tap a slot, then a candidate · drag ⠿ to reorder', bar_hint_sel: 'Tap candidates to pick or unpick them',
+    meta_pending: '{points} pts so far + {potential} still possible · rank {rank}/{n}',
+    meta_done: '{points} pts · rank {rank}/{n}',
+    my_top5: 'My Top 5', saved_toast: 'Saved ✓', turn_open_toast: 'A new turn is open: make your picks!',
+    too_many: 'You already have {n} picks: tap one to remove it first.',
+    full: 'You have your {n} picks. Tap one to remove it before choosing another.',
+    full_top5: 'Your Top 5 is full. Tap one of your 5 slots first to replace who is in it.',
+    st_saving: 'Saving…', st_saved: 'Saved ✓', st_error: 'Not saved yet, retrying…',
+    pts_label: 'points', rank_line: 'Rank {rank} of {n}',
+    crowd_title: 'Party ranking', crowd_voters: '{n} voters', crowd_select_sub: 'Chance to go through ({n} places), based on the players’ picks.', crowd_final_sub: 'Chance of each place, based on the players’ rankings.', crowd_wait: 'The odds appear as players pick.',
+    tap_slot_first: 'Tap one of your 5 slots first, then the candidate to put there',
+    ph_IDLE: 'Waiting for the next turn', ph_OPEN: 'Picks open', ph_CLOSED: 'Picks closed', ph_FINAL: 'Final results', ph_frozen: 'Picks frozen',
+    tv_pending: '{points} pts + {potential} possible', tv_done: '{points} pts · {correct} right', tv_final: '{correct} right · {exact} exact',
+    unpaid: 'unpaid', total_pot: 'Total pot', pot_small: '{paid} paid × {buyin} · {split} %',
+    tv_going: 'Going through ({x}/{n})', tv_waiting: 'Not announced yet',
+    just_out: 'Just eliminated', still_in_n: 'Still in the race ({n})', no_players: 'No players yet.', crowned: '👑 Miss France 2027',
+    ranks: ['Miss France', '1st runner-up', '2nd runner-up', '3rd runner-up', '4th runner-up']
+  },
+  fr: {
+    brand_sub: 'Soirée', live: 'Connexion en direct', loading: 'Chargement…',
+    err_title: 'Ce lien ne fonctionne pas', err_text: 'Vérifie que tu as ouvert le lien en entier, ou demande-en un nouveau à l’organisateur. Nouvel essai automatique…',
+    landing_title: 'Soirée Miss France 2027', landing_text: 'Demande ton lien d’invitation à l’organisateur.',
+    join_title: 'Rejoindre la soirée', join_intro: 'Pronostique les résultats de Miss France 2027 et grimpe au classement.',
+    join_name: 'Nom affiché au classement', join_email: 'E-mail (pour recevoir ton lien personnel)',
+    join_send: 'Demander à participer', join_sending: 'Envoi…',
+    join_privacy: 'Ton e-mail ne sert qu’une fois, pour t’envoyer ton lien, et il est supprimé dès que l’organisateur t’accepte. Ton nom est stocké chiffré.',
+    join_done_title: 'Demande envoyée', join_done_text: 'Dès que l’organisateur t’accepte, tu recevras ton lien personnel à {email}. Tu peux fermer cette page.',
+    join_fail: 'Impossible d’envoyer ta demande. Vérifie ton adresse e-mail et réessaie.',
+    generic_err: 'Ça n’a pas marché. Réessaie.', net_err: 'Erreur réseau. Réessaie.',
+    turn: 'Tour {n}', chip_open: 'Ouvert', chip_closed: '🔒 Fermé', chip_wait: 'En attente', chip_final: 'Finale',
+    b_final: '🏆 Les résultats sont tombés !',
+    b_wait_first: '⏳ Le jeu commence avec l’émission : l’organisateur ouvrira le premier tour le moment venu.',
+    b_results: '✅ Résultats : {correct} de tes {total} choix sont qualifiées (+{pts} pts). Prochain tour bientôt.',
+    b_results_none: '✅ Résultats publiés. Tu n’avais pas fait de choix pour ce tour. Prochain tour bientôt.',
+    b_select: '✏️ Choisis les {n} candidates qui, selon toi, sont qualifiées. L’ordre ne compte pas : +{pts} par bon choix. Les choix ferment quand l’organisateur le décide.',
+    b_final_open: '✏️ Dernier tour : classe ton Top 5. Plus chacune finit près de la place où tu l’as mise, plus tu marques. Les choix ferment quand l’organisateur le décide.',
+    b_closed: '🔒 Les choix sont fermés : les résultats s’affichent en direct au fur et à mesure.',
+    b_locked: '🔒 Les choix sont figés un instant.',
+    my_picks: 'Mes choix', the_candidates: 'Les candidates', tap_to_pick: 'Touche pour choisir ou retirer',
+    out: 'Éliminée',
+    eliminated: 'Éliminée', up_to: 'jusqu’à +{n}', tap_here: 'Touche maintenant une candidate ci-dessous ↓', empty: 'Vide',
+    move_up: 'Monter', move_down: 'Descendre', drag: 'Glisser pour réordonner',
+    official: 'Classement officiel', still_in: 'Encore en lice', pick_for: 'Choix pour la place {n}', tap_slot_then: 'Touche une place, puis une candidate',
+    leaderboard: 'Classement', th_player: 'Joueur', th_points: 'Points', th_best: 'Au mieux', th_score: 'Score',
+    pot_line: 'Cagnotte {total} ({paid} payés × {buyin}), répartie {split} %.',
+    undo: 'Annuler', save: 'Enregistrer', save_n: 'Enregistrer ({x}/{n})', saving: 'Enregistrement…',
+    proj: 'Meilleur score possible après enregistrement : {score}',
+    saved_ok: '✓ Choix enregistrés', saved_partial: '✓ {x} choix sur {n} enregistrés', pick_n: 'Choisis {n} candidates', pick_top5: 'Classe ton Top 5',
+    bar_hint: 'Touche une place, puis une candidate · glisse ⠿ pour réordonner', bar_hint_sel: 'Touche les candidates pour les choisir ou les retirer',
+    meta_pending: '{points} pts pour l’instant + {potential} encore possibles · rang {rank}/{n}',
+    meta_done: '{points} pts · rang {rank}/{n}',
+    my_top5: 'Mon Top 5', saved_toast: 'Enregistré ✓', turn_open_toast: 'Un nouveau tour est ouvert : fais tes choix !',
+    too_many: 'Tu as déjà {n} choix : retires-en un d’abord.',
+    full: 'Tu as tes {n} choix. Retires-en un pour en choisir une autre.',
+    full_top5: 'Ton Top 5 est complet. Touche d’abord une de tes 5 places pour remplacer celle qui y est.',
+    st_saving: 'Enregistrement…', st_saved: 'Enregistré ✓', st_error: 'Pas encore enregistré, nouvel essai…',
+    pts_label: 'points', rank_line: 'Rang {rank} sur {n}',
+    crowd_title: 'Classement local', crowd_voters: '{n} votants', crowd_select_sub: 'Chances de qualification ({n} places), d’après les choix des joueurs.', crowd_final_sub: 'Chances pour chaque place, d’après les classements des joueurs.', crowd_wait: 'Les cotes s’affichent au fur et à mesure des choix.',
+    tap_slot_first: 'Touche d’abord une de tes 5 places, puis la candidate à y mettre',
+    ph_IDLE: 'En attente du prochain tour', ph_OPEN: 'Choix ouverts', ph_CLOSED: 'Choix fermés', ph_FINAL: 'Résultats', ph_frozen: 'Choix figés',
+    tv_pending: '{points} pts + {potential} possibles', tv_done: '{points} pts · {correct} bons choix', tv_final: '{correct} bons choix · {exact} exact(s)',
+    unpaid: 'non payé', total_pot: 'Cagnotte', pot_small: '{paid} payés × {buyin} · {split} %',
+    tv_going: 'Qualifiées ({x}/{n})', tv_waiting: 'Pas encore annoncées',
+    just_out: 'Viennent d’être éliminées', still_in_n: 'Encore en lice ({n})', no_players: 'Pas encore de joueurs.', crowned: '👑 Miss France 2027',
+    ranks: ['Miss France', '1re dauphine', '2e dauphine', '3e dauphine', '4e dauphine']
+  },
+  de: {
+    brand_sub: 'Watch-Party', live: 'Live-Verbindung', loading: 'Lädt…',
+    err_title: 'Dieser Link funktioniert nicht', err_text: 'Prüfe, ob du den ganzen Link geöffnet hast, oder bitte den Gastgeber um einen neuen. Neuer Versuch läuft automatisch…',
+    landing_title: 'Miss France 2027 Watch-Party', landing_text: 'Bitte den Gastgeber um deinen Einladungslink.',
+    join_title: 'Bei der Watch-Party mitmachen', join_intro: 'Tippe die Ergebnisse von Miss France 2027 und klettere in der Rangliste nach oben.',
+    join_name: 'Name in der Rangliste', join_email: 'E-Mail (für deinen persönlichen Link)',
+    join_send: 'Teilnahme anfragen', join_sending: 'Wird gesendet…',
+    join_privacy: 'Deine E-Mail wird nur einmal verwendet, um dir deinen Link zu schicken, und gelöscht, sobald der Gastgeber dich bestätigt. Dein Name wird verschlüsselt gespeichert.',
+    join_done_title: 'Anfrage gesendet', join_done_text: 'Sobald der Gastgeber dich bestätigt, bekommst du deinen persönlichen Link an {email}. Du kannst diese Seite schließen.',
+    join_fail: 'Deine Anfrage konnte nicht gesendet werden. Prüfe deine E-Mail-Adresse und versuche es erneut.',
+    generic_err: 'Das hat nicht geklappt. Bitte versuche es erneut.', net_err: 'Netzwerkfehler. Versuche es erneut.',
+    turn: 'Runde {n}', chip_open: 'Offen', chip_closed: '🔒 Geschlossen', chip_wait: 'Warten', chip_final: 'Finale',
+    b_final: '🏆 Die Endergebnisse sind da!',
+    b_wait_first: '⏳ Das Spiel beginnt mit der Show: Der Gastgeber öffnet die erste Runde, wenn es so weit ist.',
+    b_results: '✅ Ergebnisse: {correct} deiner {total} Tipps sind weiter (+{pts} Pkt.). Die nächste Runde kommt bald.',
+    b_results_none: '✅ Die Ergebnisse sind da. Du hattest in dieser Runde keine Tipps. Die nächste Runde kommt bald.',
+    b_select: '✏️ Wähle die {n} Kandidatinnen, die deiner Meinung nach weiterkommen. Die Reihenfolge zählt nicht: +{pts} pro richtigem Tipp. Der Gastgeber entscheidet, wann die Tipps schließen.',
+    b_final_open: '✏️ Letzte Runde: Ordne deine Top 5. Je näher jede an dem Platz landet, auf den du sie gesetzt hast, desto mehr Punkte. Der Gastgeber entscheidet, wann die Tipps schließen.',
+    b_closed: '🔒 Die Tipps sind geschlossen: Die Ergebnisse erscheinen live, sobald der Gastgeber sie eingibt.',
+    b_locked: '🔒 Die Tipps sind kurz gesperrt.',
+    my_picks: 'Meine Tipps', the_candidates: 'Die Kandidatinnen', tap_to_pick: 'Tippe zum Auswählen oder Abwählen',
+    out: 'Raus',
+    eliminated: 'Ausgeschieden', up_to: 'bis zu +{n}', tap_here: 'Tippe jetzt unten auf eine Kandidatin ↓', empty: 'Leer',
+    move_up: 'Nach oben', move_down: 'Nach unten', drag: 'Ziehen zum Umsortieren',
+    official: 'Offizielle Platzierung', still_in: 'Noch im Rennen', pick_for: 'Tipp für Platz {n}', tap_slot_then: 'Tippe auf einen Platz, dann auf eine Kandidatin',
+    leaderboard: 'Rangliste', th_player: 'Spieler', th_points: 'Punkte', th_best: 'Bestenfalls', th_score: 'Punkte',
+    pot_line: 'Topf {total} ({paid} bezahlt × {buyin}), Aufteilung {split} %.',
+    undo: 'Rückgängig', save: 'Tipps speichern', save_n: 'Speichern ({x}/{n})', saving: 'Speichert…',
+    proj: 'Bestmögliche Punktzahl nach dem Speichern: {score}',
+    saved_ok: '✓ Tipps gespeichert', saved_partial: '✓ {x} von {n} Tipps gespeichert', pick_n: 'Wähle {n} Kandidatinnen', pick_top5: 'Ordne deine Top 5',
+    bar_hint: 'Tippe auf einen Platz, dann auf eine Kandidatin · ziehe ⠿ zum Umsortieren', bar_hint_sel: 'Tippe auf Kandidatinnen, um sie aus- oder abzuwählen',
+    meta_pending: 'Bisher {points} Pkt. + {potential} noch möglich · Platz {rank}/{n}',
+    meta_done: '{points} Pkt. · Platz {rank}/{n}',
+    my_top5: 'Meine Top 5', saved_toast: 'Gespeichert ✓', turn_open_toast: 'Eine neue Runde ist offen: Gib deine Tipps ab!',
+    too_many: 'Du hast schon {n} Tipps: Wähle zuerst einen ab.',
+    full: 'Du hast deine {n} Tipps. Wähle einen ab, bevor du einen anderen nimmst.',
+    full_top5: 'Deine Top 5 sind voll. Tippe zuerst auf einen deiner 5 Plätze, um ihn neu zu besetzen.',
+    st_saving: 'Speichert…', st_saved: 'Gespeichert ✓', st_error: 'Noch nicht gespeichert, neuer Versuch…',
+    pts_label: 'Punkte', rank_line: 'Platz {rank} von {n}',
+    crowd_title: 'Party-Ranking', crowd_voters: '{n} Abstimmende', crowd_select_sub: 'Chance weiterzukommen ({n} Plätze), nach den Tipps der Spieler.', crowd_final_sub: 'Chance auf jeden Platz, nach den Ranglisten der Spieler.', crowd_wait: 'Die Chancen erscheinen, sobald Spieler tippen.',
+    tap_slot_first: 'Tippe zuerst auf einen deiner 5 Plätze, dann auf die Kandidatin',
+    ph_IDLE: 'Warten auf die nächste Runde', ph_OPEN: 'Tipps offen', ph_CLOSED: 'Tipps geschlossen', ph_FINAL: 'Endergebnis', ph_frozen: 'Tipps gesperrt',
+    tv_pending: '{points} Pkt. + {potential} möglich', tv_done: '{points} Pkt. · {correct} richtig', tv_final: '{correct} richtig · {exact} exakt',
+    unpaid: 'unbezahlt', total_pot: 'Gesamttopf', pot_small: '{paid} bezahlt × {buyin} · {split} %',
+    tv_going: 'Weiter ({x}/{n})', tv_waiting: 'Noch nicht verkündet',
+    just_out: 'Gerade ausgeschieden', still_in_n: 'Noch im Rennen ({n})', no_players: 'Noch keine Spieler.', crowned: '👑 Miss France 2027',
+    ranks: ['Miss France', '2. Platz', '3. Platz', '4. Platz', '5. Platz']
+  }
+};
+const LOCALE = { fr: 'fr-FR', de: 'de-DE', en: 'en-GB' };
+function pickLang() {
+  if (MODE === 'admin' || MODE === 'manage' || MODE === 'approve') return 'en';
+  const saved = store('mf-lang');
+  if (T[saved]) return saved;
+  const nav = String(navigator.language || '').slice(0, 2).toLowerCase();
+  return T[nav] ? nav : 'en';
+}
+let LANG;
+function setLang(l) {
+  LANG = T[l] ? l : 'en';
+  document.documentElement.lang = LANG;
+}
+/** t('turn', {n: 2}) → "Turn 2" in the current language (falls back to English). */
+function t(key, vars) {
+  const v = T[LANG][key] !== undefined ? T[LANG][key] : T.en[key];
+  if (typeof v !== 'string') return v;
+  return v.replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] !== undefined ? vars[k] : m));
+}
+const rankLabel = (i) => t('ranks')[i];
+function langPicker() {
+  return `<span class="langs">${Object.keys(LANGS).map((l) => `<button type="button" class="${l === LANG ? 'on' : ''}" data-act="lang" data-lang="${l}" aria-label="${LANGS[l]}">${LANGS[l]}</button>`).join('')}</span>`;
+}
+
+const S = {
+  data: null, key: '', online: true, error: null,
+  // player
+  draft: null, round: null, selSlot: -1, drag: null, saving: false,
+  // admin
+  tab: qs.get('manage') ? 'players' : 'control', sel: [], rank: [], phaseKey: '', forms: {}, open: {}, modal: null,
+  // master admin: the game shown in the Players and TV tabs (one game at a time)
+  gameId: (() => { try { return localStorage.getItem('mf-game') || ''; } catch (e) { return ''; } })(),
+  pendingRender: false
+};
+
+const app = document.getElementById('app');
+
+/* ================= HELPERS ================= */
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function ord(n) {
+  if (LANG === 'fr') return n === 1 ? '1re' : n + 'e';
+  if (LANG === 'de') return n + '.';
+  return n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th');
+}
+const eur = (v) => new Intl.NumberFormat(LOCALE[LANG], { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }).format(v);
+const signed = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const cands = () => (S.data ? S.data.candidates : []);
+const candMap = () => Object.fromEntries(cands().map((c) => [c.candidate_id, c]));
+// Placement table from the server: row = official rank (winner first), column = distance.
+const placementPts = (finalRank, diff) => ((S.data.state.placement_points[finalRank - 1] || [])[diff] || 0);
+const slotMax = (i) => placementPts(i + 1, 0);
+
+function hash(s) { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
+function fallbackSrc(c) {
+  const words = String(c.region || c.name || '?').split(/[\s\-']+/).filter((w) => /^[A-Za-zÀ-ÿ]/.test(w) && w.length > 2);
+  const t = (words.length ? words : [String(c.name || '?')]).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  const hue = hash(c.candidate_id || c.name) % 360;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue},55%,48%)"/><stop offset="1" stop-color="hsl(${(hue + 50) % 360},60%,22%)"/></linearGradient></defs><rect width="120" height="160" fill="url(#g)"/><text x="60" y="96" font-family="Georgia,serif" font-size="46" font-weight="700" fill="#fff" text-anchor="middle">${t}</text></svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, '%27');
+}
+function photo(c) {
+  if (!c) return '';
+  const fb = fallbackSrc(c);
+  return `<img src="${esc(c.image_url || fb)}" data-fb="${esc(fb)}" alt="" loading="lazy" decoding="async" onerror="imgFail(this)">`;
+}
+window.imgFail = (img) => { if (img.dataset.fb && img.src !== img.dataset.fb) img.src = img.dataset.fb; };
+
+let toastT;
+function toast(msg, err) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'show' + (err ? ' err' : '');
+  clearTimeout(toastT); toastT = setTimeout(() => { t.className = ''; }, 2800);
+}
+
+function store(key, val) {
+  try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; }
+}
+
+/* ================= API ================= */
+// Every request gets a sequence number; a response older than one already applied is dropped,
+// so a slow poll can never overwrite the fresher state returned by an action.
+let reqSeq = 0, appliedSeq = 0;
+async function apiGet() {
+  const seq = ++reqSeq;
+  const params = Object.assign({ action: 'state' }, AUTH, MODE === 'admin' ? { base: PAGE_URL, game: S.gameId } : {});
+  const url = API + (API.includes('?') ? '&' : '?') + new URLSearchParams(params);
+  return withSeq(await fetch(url, { cache: 'no-store' }), seq);
+}
+async function apiPost(body) {
+  const seq = ++reqSeq;
+  const extra = MODE === 'admin' ? { game: S.gameId } : {};
+  return withSeq(await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({}, AUTH, extra, body)) }), seq);
+}
+// The server never says why something failed (always {ok:false, error:500}), so neither can we.
+async function withSeq(r, seq) {
+  let d;
+  try { d = await r.json(); } catch (e) { d = { ok: false, error: 500 }; }
+  d._seq = seq;
+  return d;
+}
+const GENERIC_ERR = () => t('generic_err');
+
+let pollT;
+async function poll() {
+  clearTimeout(pollT);
+  try {
+    accept(await apiGet());
+    setOnline(true);
+  } catch (e) {
+    setOnline(false);
+  }
+  const every = MODE === 'tv' ? tvPollMs() : POLL_MS;
+  if (every) pollT = setTimeout(poll, document.hidden ? every * 3 : every);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+
+function setOnline(on) {
+  if (S.online === on) return;
+  S.online = on;
+  document.querySelectorAll('.dot').forEach((d) => d.classList.toggle('off', !on));
+}
+
+function accept(d, force) {
+  if (!d || !d.ok) {
+    // Before any data arrives, a failure almost always means a bad link.
+    S.error = true;
+    if (!S.data) render();
+    return;
+  }
+  if (d._seq && d._seq < appliedSeq) return; // stale response
+  appliedSeq = Math.max(appliedSeq, d._seq || 0);
+  S.error = null;
+  const key = JSON.stringify(Object.assign({}, d, { server_time: 0, result: 0, _seq: 0 }));
+  const changed = key !== S.key;
+  S.key = key;
+  S.data = d;
+  onData();
+  if (changed || force) render();
+}
+
+/** Admin/player action wrapper: posts, applies the fresh state, toasts errors. */
+async function act(body, okMsg) {
+  try {
+    const d = await apiPost(body);
+    // Most failures are a stale screen (round moved on, picks frozen): refresh it.
+    if (!d.ok) { toast(GENERIC_ERR(), true); poll(); return null; }
+    accept(d, true);
+    if (okMsg) toast(typeof okMsg === 'function' ? okMsg(d) : okMsg);
+    return d;
+  } catch (e) {
+    toast(t('net_err'), true);
+    return null;
+  }
+}
+
+/* ================= STATE SYNC ================= */
+const isFinalTurn = () => S.data.state.turn_type === 'FINAL';
+/** Saved picks for the current turn: 5 ranked slots in the final, a plain list otherwise. */
+function savedPicks() {
+  const d = S.data, r = d.my_submissions && d.my_submissions[d.state.active_round];
+  const picks = r ? r.picks.slice() : [];
+  if (!isFinalTurn()) return picks.filter(Boolean);
+  while (picks.length < 5) picks.push('');
+  return picks.slice(0, 5);
+}
+const sameSet = (x, y) => x.slice().sort().join('|') === y.slice().sort().join('|');
+const isDirty = () => S.draft && (isFinalTurn() ? S.draft.join('|') !== savedPicks().join('|') : !sameSet(S.draft, savedPicks()));
+
+function onData() {
+  const st = S.data.state;
+  if (MODE === 'player') {
+    if (S.round !== st.active_round) {
+      if (S.round && st.phase === 'OPEN') toast(t('turn_open_toast'));
+      S.round = st.active_round; S.draft = savedPicks(); S.selSlot = -1;
+      clearTimeout(saveT); S.saveState = '';
+    } else if (!isDirty() || st.locked) {
+      S.draft = savedPicks();
+    }
+    if (st.locked) S.selSlot = -1;
+  }
+  // Adopt the server's game only when ours doesn't exist (first visit, or it was deleted):
+  // an older answer for the previously shown game must not switch us back.
+  if (MODE === 'admin' && S.data.game && !(S.data.games || []).some((g) => g.game_id === S.gameId)) {
+    S.gameId = S.data.game.game_id;
+    store('mf-game', S.gameId);
+  }
+  if (MODE === 'admin') {
+    const pk = st.active_round + ':' + st.phase;
+    if (pk !== S.phaseKey) {
+      S.phaseKey = pk;
+      // The server keeps the taps (live reveal), so a reload or another device picks them up.
+      const taps = (st.reveal || []).filter((id) => candMap()[id] && candMap()[id].status === 'ACTIVE');
+      S.sel = st.turn_type === 'SELECT' ? taps : [];
+      S.rank = st.turn_type === 'FINAL' ? taps : [];
+    }
+  }
+}
+/**
+ * Send the admin's taps so far: every screen scores them live. Only one update is in flight
+ * at a time; taps made meanwhile are sent together as soon as it returns, so quick taps never
+ * queue up behind the server lock. Once everything is sent, refresh the admin's leaderboard.
+ */
+let revealBusy = false, revealPending = false;
+function pushReveal() {
+  if (revealBusy) { revealPending = true; return; }
+  revealBusy = true; revealPending = false;
+  const ids = (S.data.state.turn_type === 'FINAL' ? S.rank : S.sel).slice();
+  // A request that never answers must not block every later tap: give up after 10 s.
+  const timeout = new Promise((resolve, reject) => setTimeout(() => reject(new Error('timeout')), 10000));
+  Promise.race([apiPost({ action: 'setReveal', ids, rev: Date.now() }), timeout])
+    .then((d) => { if (!d.ok) toast(GENERIC_ERR(), true); })
+    .catch(() => toast(t('net_err'), true))
+    .finally(() => {
+      revealBusy = false;
+      if (revealPending) pushReveal(); else poll();
+    });
+}
+/** Live result for a candidate: the official one, or the admin's tap while results come in. */
+function liveRank(c) {
+  const st = S.data.state;
+  if (c.final_rank) return c.final_rank;
+  const i = st.phase === 'CLOSED' && st.turn_type === 'FINAL' ? (st.reveal || []).indexOf(c.candidate_id) : -1;
+  return i >= 0 ? st.picks - i : '';
+}
+const liveThrough = (c) => S.data.state.phase === 'CLOSED' && (S.data.state.reveal || []).includes(c.candidate_id);
+
+/* ================= RENDER ROOT ================= */
+function render() {
+  // Never yank the DOM from under a drag or a focused text field.
+  const ae = document.activeElement;
+  if (S.drag || app.querySelector('.confirming') || (ae && app.contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName) && ae.type !== 'checkbox')) {
+    S.pendingRender = true;
+    return;
+  }
+  S.pendingRender = false;
+  const y = window.scrollY;
+  if (MODE === 'landing') app.innerHTML = renderLanding();
+  else if (MODE === 'join') app.innerHTML = renderJoin();
+  else if (MODE === 'approve') app.innerHTML = renderApprove();
+  else if (S.error && !S.data) app.innerHTML = renderError();
+  else if (!S.data) app.innerHTML = `<div class="center"><div><div class="crown">👑</div><p class="muted">${t('loading')}</p></div></div>`;
+  else if (MODE === 'player') app.innerHTML = renderPlayer();
+  else if (MODE === 'tv') app.innerHTML = renderTV(S.data);
+  else app.innerHTML = renderAdmin();
+  window.scrollTo(0, y);
+}
+app.addEventListener('focusout', () => setTimeout(() => { if (S.pendingRender) render(); }, 0));
+
+function topBar(right) {
+  const picker = MODE === 'admin' || MODE === 'manage' || MODE === 'approve' ? '' : langPicker();
+  return `<header class="top"><div class="brand">👑 Miss France 2027 <em>${t('brand_sub')}</em></div><div class="who">${right || ''}${picker}<i class="dot${S.online ? '' : ' off'}" title="${esc(t('live'))}"></i></div></header>`;
+}
+
+function renderError() {
+  return `${topBar()}<div class="center"><div class="stack" style="max-width:420px">
+    <div class="crown">🔒</div>
+    <h2>${t('err_title')}</h2>
+    <p class="muted">${t('err_text')}</p>
+  </div></div>`;
+}
+
+function renderLanding() {
+  return `${topBar()}<div class="center"><div class="stack" style="max-width:380px">
+    <div class="crown">👑</div>
+    <h2>${t('landing_title')}</h2>
+    <p class="muted">${t('landing_text')}</p>
+  </div></div>`;
+}
+
+/* ================= SIGN-UP (?join=<party key>) ================= */
+function centerCard(inner) {
+  return `${topBar()}<div class="center"><div class="panel stack" style="max-width:400px;width:100%;text-align:left">${inner}</div></div>`;
+}
+
+function renderJoin() {
+  const j = S.join || {};
+  if (j.done) {
+    return centerCard(`<div class="crown" style="text-align:center">💌</div>
+      <h2 style="text-align:center">${t('join_done_title')}</h2>
+      <p class="muted" style="text-align:center">${t('join_done_text', { email: `<b>${esc(j.email)}</b>` })}</p>`);
+  }
+  return `${topBar()}<div class="center"><form class="panel stack" data-form="register" style="max-width:400px;width:100%;text-align:left">
+    <div class="crown" style="text-align:center">👑</div>
+    <h2 style="text-align:center">${t('join_title')}</h2>
+    <p class="muted" style="text-align:center">${t('join_intro')}</p>
+    <label class="field">${t('join_name')}<input name="name" maxlength="30" autocomplete="given-name" required value="${esc(formVal('register', 'name', ''))}"></label>
+    <label class="field">${t('join_email')}<input name="email" type="email" maxlength="254" autocomplete="email" required value="${esc(formVal('register', 'email', ''))}"></label>
+    <button class="btn primary big" type="submit" style="width:100%" ${j.sending ? 'disabled' : ''}>${j.sending ? t('join_sending') : t('join_send')}</button>
+    <p class="muted" style="font-size:12px">${t('join_privacy')}</p>
+  </form></div>`;
+}
+
+/* ================= APPROVAL (?approve=<capability>, from the host's email) ================= */
+async function loadApproval() {
+  try {
+    const url = API + (API.includes('?') ? '&' : '?') + new URLSearchParams({ action: 'request', approve: qs.get('approve') });
+    const d = await withSeq(await fetch(url, { cache: 'no-store' }), 0);
+    S.approval = d.ok ? { req: d.request, name: d.request.name } : { gone: true };
+  } catch (e) {
+    S.approval = { gone: true };
+  }
+  render();
+}
+
+function renderApprove() {
+  const a = S.approval;
+  if (!a) return `<div class="center"><div><div class="crown">👑</div><p class="muted">Loading…</p></div></div>`;
+  if (a.done) {
+    return centerCard(`<div class="crown" style="text-align:center">${a.done === 'approved' ? '✅' : '🗑'}</div>
+      <h2 style="text-align:center">${a.done === 'approved' ? `${esc(a.name)} is in` : 'Request rejected'}</h2>
+      <p class="muted" style="text-align:center">${a.done === 'approved' ? 'Their personal link is on its way by email, and their email address has been deleted.' : 'The request and its email address have been deleted.'}</p>`);
+  }
+  if (a.gone) {
+    return centerCard(`<div class="crown" style="text-align:center">🔒</div>
+      <h2 style="text-align:center">Nothing to approve</h2>
+      <p class="muted" style="text-align:center">This request was already handled, has expired, or the link is incomplete.</p>`);
+  }
+  return centerCard(`<div class="crown" style="text-align:center">🙋</div>
+    <h2 style="text-align:center">Join request</h2>
+    <p class="muted" style="text-align:center"><b>${esc(a.req.email)}</b> asked to join${a.req.game ? ` <b>${esc(a.req.game)}</b>` : ''} on ${esc(new Date(a.req.created_at).toLocaleString())}. Their welcome email will be in ${esc({ fr: 'French', de: 'German', en: 'English' }[a.req.lang] || 'French')}.</p>
+    <label class="field">Name on the leaderboard (you can fix it)<input data-approve-name maxlength="30" value="${esc(a.name)}"></label>
+    <div class="row"><button class="btn primary big" data-act="approveReq" ${a.busy ? 'disabled' : ''}>✓ Approve & email link</button>
+      <button class="btn danger" data-act="rejectReq" data-confirm="Tap again to reject" ${a.busy ? 'disabled' : ''}>Reject</button></div>`);
+}
+
+/** Approve/reject either from the email link (approve page) or from the admin panel (by id). */
+async function decide(action, reqId, name) {
+  const body = { action, name };
+  if (reqId) body.request_id = reqId;
+  try {
+    const d = await apiPost(body);
+    if (!d.ok) { toast(GENERIC_ERR(), true); if (MODE === 'admin' || MODE === 'manage') poll(); return null; }
+    if (MODE === 'admin' || MODE === 'manage') accept(d, true);
+    return d;
+  } catch (e) {
+    toast(t('net_err'), true);
+    return null;
+  }
+}
+
+/* ================= PLAYER ================= */
+function renderPlayer() {
+  const d = S.data, st = d.state, cm = candMap();
+  // Players get points actually scored (like the TV); rank comes from the same leaderboard.
+  const me = d.leaderboard.find((r) => r.player_id === d.me.player_id) || { points: 0, rank: '-', payout: 0 };
+  const final = isFinalTurn();
+  const editable = st.phase === 'OPEN' && !st.locked;
+  const n = st.turn_size;
+  const pts = st.select_points;
+  const filled = S.draft.filter(Boolean).length;
+
+  let banner;
+  if (st.phase === 'FINAL') banner = `<div class="banner final">${t('b_final')}</div>`;
+  else if (st.phase === 'IDLE' && st.round_number === 0) banner = `<div class="banner open">${t('b_wait_first')}</div>`;
+  else if (st.phase === 'IDLE') {
+    const mine = savedPicks();
+    const right = mine.filter((id) => cm[id] && cm[id].status === 'ACTIVE').length;
+    banner = `<div class="banner final">${mine.length ? t('b_results', { correct: right, total: mine.length, pts: right * pts }) : t('b_results_none')}</div>`;
+  } else if (st.phase === 'CLOSED') banner = `<div class="banner lock">${t('b_closed')}</div>`;
+  else if (st.locked) banner = `<div class="banner lock">${t('b_locked')}</div>`;
+  else banner = `<div class="banner open">${final ? t('b_final_open') : t('b_select', { n, pts })}</div>`;
+
+  // Auto-save status, shown where the choice is made.
+  const status = !editable ? ''
+    : S.saveState === 'error' ? `<small class="neg">${t('st_error')}</small>`
+    : S.saveState === 'pending' || S.saveState === 'saving' ? `<small class="muted">${t('st_saving')}</small>`
+    : filled ? `<small style="color:var(--good)">${t('st_saved')}</small>` : '';
+
+  let main = '';
+  if (st.round_number === 0) {
+    main = ''; // nothing to choose yet
+  } else if (final) {
+    const slots = S.draft.map((id, i) => {
+      const c = cm[id];
+      const elim = c && c.status === 'ELIMINATED';
+      const tags = [];
+      if (elim) tags.push(`<span class="tag red">${t('eliminated')}</span>`);
+      const rk = c ? liveRank(c) : '';
+      if (c && rk) {
+        const diff = Math.abs(rk - (i + 1));
+        tags.push(`<span class="tag ${diff === 0 ? 'ok' : 'mv'}">${ord(rk)} · +${placementPts(rk, diff)}</span>`);
+      } else if (st.phase === 'FINAL' && c) {
+        tags.push(`<span class="tag">+0</span>`);
+      } else if (c && !elim && st.phase !== 'CLOSED') {
+        tags.push(`<span class="tag">${t('up_to', { n: slotMax(i) })}</span>`);
+      }
+      const sel = S.selSlot === i;
+      return `<li class="slot${sel ? ' sel' : ''}${elim ? ' elim' : ''}" data-i="${i}" data-act="slot">
+        <span class="rk">${i + 1}</span>
+        <div class="ph${c ? '' : ' empty'}">${c ? photo(c) : '+'}</div>
+        <div class="info">
+          <div class="nm">${c ? esc(c.name) : `<span class="muted">${t('empty')}</span>`}</div>
+          <div class="sub">${rankLabel(i)}${c ? ' · ' + esc(c.region) : ''}</div>
+          ${tags.length ? `<div class="tags">${tags.join('')}</div>` : ''}
+          ${sel ? `<div class="hint">${t('tap_here')}</div>` : ''}
+        </div>
+        ${editable ? `<div class="ctl">
+          <button class="ib" data-act="up" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="${esc(t('move_up'))}">▲</button>
+          <button class="ib" data-act="down" data-i="${i}" ${i === 4 ? 'disabled' : ''} aria-label="${esc(t('move_down'))}">▼</button>
+          <span class="handle" data-act="noop" data-i="${i}" aria-label="${esc(t('drag'))}">⠿</span>
+        </div>` : ''}
+      </li>`;
+    }).join('');
+    main = `<section class="panel"><div class="row between"><h2>${t('my_top5')}</h2>${status}</div><ol class="slots" id="slots">${slots}</ol></section>`;
+    if (editable) {
+      const pool = cands().filter((c) => c.status === 'ACTIVE');
+      const full5 = S.draft.every(Boolean) && S.selSlot < 0;
+      main += `<section class="panel"><div class="row between"><h2>${t('still_in')} <small>(${pool.length})</small></h2><small>${S.selSlot >= 0 ? t('pick_for', { n: S.selSlot + 1 }) : t('tap_slot_then')}</small></div>
+        ${full5 ? `<div class="banner lock">${t('full_top5')}</div>` : ''}
+        <div class="grid">${pool.map((c) => {
+          const at = S.draft.indexOf(c.candidate_id);
+          // Top 5 full: only a selected slot can take someone new (it replaces who is there).
+          const blocked = full5 && at < 0;
+          return `<button class="card${at >= 0 ? ' picked' : ''}${blocked ? ' blocked' : ''}" data-act="pick" data-id="${esc(c.candidate_id)}" ${blocked ? 'disabled' : ''}>
+            <div class="img">${photo(c)}</div>${at >= 0 ? `<span class="badge">#${at + 1}</span>` : ''}
+            <div class="cap"><b>${esc(c.name)}</b><small>${esc(c.region)}</small></div></button>`;
+        }).join('')}</div></section>`;
+    }
+  } else {
+    // Selection turn: pick N, any order. Open: every active candidate. Closed/results: my picks.
+    const picked = new Set(S.draft);
+    const results = st.phase === 'IDLE';
+    const list = editable ? cands().filter((c) => c.status === 'ACTIVE') : S.draft.map((id) => cm[id]).filter(Boolean);
+    main = `<section class="panel"><div class="row between"><h2>${t('my_picks')} <small>(${filled}/${n || filled})</small></h2>${status}</div>
+      ${editable && filled >= n ? `<div class="banner lock">${t('full', { n })}</div>` : ''}
+      <div class="grid">${list.map((c) => {
+        const on = picked.has(c.candidate_id);
+        const blocked = editable && !on && filled >= n;
+        const tag = !results && liveThrough(c) ? `<span class="tag ok">✓ +${pts}</span>` : results ? `<span class="tag ${c.status === 'ACTIVE' ? 'ok' : 'red'}">${c.status === 'ACTIVE' ? '✓ +' + pts : '✗ ' + t('out')}</span>` : '';
+        return `<button class="card${on && editable ? ' picked' : ''}${blocked ? ' blocked' : ''}" data-act="pick" data-id="${esc(c.candidate_id)}" ${editable && !blocked ? '' : 'disabled'}>
+          <div class="img">${photo(c)}</div>${on && editable ? '<span class="badge">✓</span>' : ''}
+          <div class="cap"><b>${esc(c.name)}</b><small>${esc(c.region)}</small>${tag}</div></button>`;
+      }).join('')}</div></section>`;
+  }
+
+  return `${topBar(`<span>${esc(d.me.name)}</span>`)}<div class="wrap">
+    <section class="panel scorecard">
+      <div class="score">${me.points}</div>
+      <div class="score-meta">
+        <div>${t('pts_label')}</div>
+        <div>${t('rank_line', { rank: `<b>${me.rank}</b>`, n: d.leaderboard.length })}${st.phase === 'FINAL' && me.payout ? ` · <b style="color:var(--good)">${eur(me.payout)}</b>` : ''}</div>
+      </div>
+    </section>
+    ${banner}
+    ${main}
+  </div>`;
+}
+
+/* player interactions */
+function pickCandidate(id) {
+  const d = S.draft, at = d.indexOf(id);
+  let slot = S.selSlot;
+  if (slot < 0) {
+    if (at >= 0) { S.selSlot = at; render(); return; }
+    slot = d.indexOf('');
+    if (slot < 0) { toast(t('tap_slot_first')); return; }
+  }
+  if (at === slot) { S.selSlot = -1; render(); return; }
+  if (at >= 0) { d[at] = d[slot]; d[slot] = id; } else d[slot] = id;
+  S.selSlot = -1;
+  draftChanged();
+}
+function toggleSelect(id) {
+  const n = S.data.state.turn_size;
+  if (S.draft.includes(id)) S.draft = S.draft.filter((x) => x !== id);
+  else if (S.draft.length >= n) { toast(t('too_many', { n })); return; }
+  else S.draft = S.draft.concat(id);
+  draftChanged();
+}
+function moveSlot(i, delta) {
+  const j = i + delta;
+  if (j < 0 || j > 4) return;
+  [S.draft[i], S.draft[j]] = [S.draft[j], S.draft[i]];
+  if (S.selSlot === i) S.selSlot = j;
+  draftChanged();
+}
+/**
+ * Picks save themselves: 1 s after the last tap, one save in flight at a time (taps made
+ * meanwhile go out together when it returns), so a busy party never queues up behind the
+ * server lock. A failed save retries a couple of times while the turn is still open.
+ */
+let saveT = null, saveBusy = false, savePending = false, saveRetries = 0;
+function draftChanged() {
+  S.saveState = 'pending';
+  clearTimeout(saveT);
+  saveT = setTimeout(flushSave, 1000);
+  render();
+}
+async function flushSave() {
+  if (saveBusy) { savePending = true; return; }
+  const st = S.data.state;
+  if (st.phase !== 'OPEN' || st.locked) { S.saveState = ''; render(); return; }
+  saveBusy = true; savePending = false; S.saveState = 'saving';
+  const picks = S.draft.slice();
+  let ok = false;
+  try { ok = (await apiPost({ action: 'savePicks', picks, round: st.active_round })).ok; } catch (e) { /* network */ }
+  saveBusy = false;
+  if (savePending) { flushSave(); return; }
+  if (ok) { S.saveState = 'saved'; saveRetries = 0; }
+  else {
+    S.saveState = 'error';
+    poll(); // most failures are a turn that just closed: refresh the screen
+    if (saveRetries++ < 2) { clearTimeout(saveT); saveT = setTimeout(flushSave, 3000); }
+  }
+  render();
+}
+
+/* drag & drop on the ⠿ handle (pointer events: touch + mouse) */
+// The DOM is never reordered mid-gesture (that would break touch pointer capture):
+// the dragged row follows the finger with a transform and the others slide to make room.
+app.addEventListener('pointerdown', (e) => {
+  const h = e.target.closest('.handle');
+  if (!h || MODE !== 'player' || S.drag) return;
+  e.preventDefault();
+  const li = h.closest('.slot');
+  const items = [...li.parentElement.children];
+  const rects = items.map((x) => x.getBoundingClientRect());
+  const from = items.indexOf(li);
+  const step = rects.length > 1 ? rects[1].top - rects[0].top : rects[0].height;
+  S.drag = { h, li, items, rects, from, to: from, step, startY: e.clientY, scroll0: window.scrollY, id: e.pointerId };
+  try { h.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  li.classList.add('dragging');
+  items.forEach((x) => { if (x !== li) x.style.transition = 'transform .15s'; });
+  window.addEventListener('pointermove', onDragMove, { passive: false });
+  window.addEventListener('pointerup', onDragEnd);
+  window.addEventListener('pointercancel', onDragEnd);
+});
+function onDragMove(e) {
+  const g = S.drag;
+  if (!g || e.pointerId !== g.id) return;
+  e.preventDefault();
+  if (e.clientY < 70) window.scrollBy(0, -10); else if (e.clientY > innerHeight - 150) window.scrollBy(0, 10);
+  const dy = e.clientY - g.startY + (window.scrollY - g.scroll0);
+  g.li.style.transform = `translateY(${dy}px)`;
+  const to = Math.max(0, Math.min(g.items.length - 1, Math.round(g.from + dy / g.step)));
+  g.to = to;
+  g.items.forEach((x, k) => {
+    if (x === g.li) return;
+    let shift = 0;
+    if (g.from < to && k > g.from && k <= to) shift = -g.step;
+    if (g.from > to && k < g.from && k >= to) shift = g.step;
+    x.style.transform = shift ? `translateY(${shift}px)` : '';
+  });
+}
+function onDragEnd(e) {
+  const g = S.drag;
+  if (!g || (e && e.pointerId !== undefined && e.pointerId !== g.id)) return;
+  window.removeEventListener('pointermove', onDragMove);
+  window.removeEventListener('pointerup', onDragEnd);
+  window.removeEventListener('pointercancel', onDragEnd);
+  S.drag = null;
+  const d = S.draft.slice();
+  const [moved] = d.splice(g.from, 1);
+  d.splice(g.to, 0, moved);
+  S.draft = d;
+  S.selSlot = -1;
+  if (g.to !== g.from) draftChanged(); else render();
+}
+
+/* ================= TV ================= */
+function renderTV(d, embedded) {
+  const st = d.state, cm = candMap();
+  const phase = st.phase === 'OPEN' && st.locked ? t('ph_frozen') : t('ph_' + st.phase);
+  const medals = ['🥇', '🥈', '🥉'];
+  const rows = (d.tv_leaderboard || d.leaderboard).map((r) => {
+    const thumbs = r.picks ? `<div class="thumbs">${r.picks.map((id, i) => {
+      const c = cm[id]; if (!c) return `<span class="t"></span>`;
+      const exact = c.final_rank && c.final_rank === i + 1;
+      return `<span class="t${c.status === 'ELIMINATED' ? ' x' : ''}" title="${esc(c.name)}">${photo(c)}${exact ? '<i>✓</i>' : ''}</span>`;
+    }).join('')}</div>` : '';
+    return `<div class="brow ${r.rank <= 3 && r.score !== undefined ? 'p' + r.rank : ''}">
+      <div class="rk">${r.rank <= 3 ? medals[r.rank - 1] : r.rank}</div>
+      <div style="min-width:0"><div class="nm">${esc(r.name)}${r.paid ? '' : `<small class="muted">${t('unpaid')}</small>`}</div>
+        <div class="detail">${st.phase === 'FINAL' ? t('tv_final', { correct: r.correct, exact: r.exact_count }) : r.potential ? t('tv_pending', { points: r.points, potential: r.potential }) : t('tv_done', { points: r.points, correct: r.correct })}</div>${thumbs}</div>
+      <div class="sc">${r.score}</div>
+      <div class="pay ${r.payout ? '' : 'zero'}">${r.payout ? eur(r.payout) : '–'}</div>
+    </div>`;
+  }).join('');
+
+  let aside;
+  const crowdBox = crowdPanel(d);
+  if (st.phase === 'FINAL') {
+    const ranked = cands().filter((c) => c.final_rank).sort((a, b) => a.final_rank - b.final_rank);
+    aside = `<h3>${t('official')}</h3><div class="podium">${ranked.map((c) => `<div class="pod ${c.final_rank === 1 ? 'first' : ''}"><div class="ph">${photo(c)}</div><div><div class="p">${c.final_rank === 1 ? t('crowned') : rankLabel(c.final_rank - 1) || ord(c.final_rank)}</div><div class="n">${esc(c.name)}</div><small>${esc(c.region)}</small></div></div>`).join('')}</div>`;
+  } else if (st.phase === 'CLOSED' && st.turn_type === 'FINAL') {
+    const cm2 = candMap();
+    const places = [];
+    for (let p = 1; p <= st.picks; p++) {
+      const c = cm2[(st.reveal || [])[st.picks - p]];
+      places.push(c
+        ? `<div class="pod ${p === 1 ? 'first' : ''}"><div class="ph">${photo(c)}</div><div><div class="p">${p === 1 ? t('crowned') : rankLabel(p - 1)}</div><div class="n">${esc(c.name)}</div><small>${esc(c.region)}</small></div></div>`
+        : `<div class="pod"><div class="ph"></div><div><div class="p">${p === 1 ? t('crowned') : rankLabel(p - 1)}</div><div class="n muted">?</div></div></div>`);
+    }
+    aside = `<h3>${t('official')}</h3><div class="podium">${places.join('')}</div>`;
+  } else if (st.phase === 'CLOSED') {
+    const through = (st.reveal || []).map((id) => candMap()[id]).filter(Boolean);
+    const waiting = cands().filter((c) => c.status === 'ACTIVE' && !(st.reveal || []).includes(c.candidate_id));
+    aside = `<h3>${t('tv_going', { x: through.length, n: st.turn_size })}</h3><div class="mini-grid">${through.map((c) => `<div class="mini">${photo(c)}<span>${esc(c.region)}</span></div>`).join('')}</div>
+      <h3 style="margin-top:18px">${t('tv_waiting')}</h3><div class="mini-grid">${waiting.map((c) => `<div class="mini" style="opacity:.45">${photo(c)}<span>${esc(c.region)}</span></div>`).join('')}</div>`;
+  } else {
+    const alive = cands().filter((c) => c.status === 'ACTIVE');
+    const gone = cands().filter((c) => c.status === 'ELIMINATED' && c.eliminated_in === st.active_round);
+    aside = `<h3>${t('still_in_n', { n: alive.length })}</h3><div class="mini-grid">${alive.map((c) => `<div class="mini">${photo(c)}<span>${esc(c.region)}</span></div>`).join('')}</div>
+      ${gone.length ? `<h3 style="margin-top:18px">${t('just_out')}</h3><div class="mini-grid">${gone.map((c) => `<div class="mini" style="opacity:.4;filter:grayscale(1)">${photo(c)}<span>${esc(c.region)}</span></div>`).join('')}</div>` : ''}`;
+  }
+
+  if (crowdBox && st.phase === 'OPEN') aside = crowdBox; // while picking, the crowd's view is the story
+  else if (crowdBox) aside += crowdBox;
+  return `<div class="tv"${embedded ? ' style="min-height:auto;padding:16px 0"' : ''}>
+    <div class="tv-head">
+      <div><div class="tv-title">👑 Miss France 2027 <em>${t('brand_sub')}</em></div>
+        <div class="tv-sub">${d.game && !embedded ? `<span class="chip">${esc(d.game.name)}</span>` : ''}${st.round_number ? `<span class="chip gold">${t('turn', { n: st.round_number })}</span>` : ''}<span class="chip ${st.locked ? 'red' : 'green'}">${esc(phase)}</span>${embedded ? '' : `<i class="dot${S.online ? '' : ' off'}"></i>${langPicker()}`}</div></div>
+      <div class="pot"><small>${t('total_pot')}</small><div class="v">${eur(d.pot.total)}</div><small>${t('pot_small', { paid: d.pot.paid_players, buyin: eur(d.pot.buy_in_eur), split: d.pot.split.join(' / ') })}</small></div>
+    </div>
+    <div class="tv-body"><div class="board">${rows || `<p class="muted">${t('no_players')}</p>`}</div><aside class="aside panel" style="margin:0">${aside}</aside></div>
+  </div>`;
+}
+
+/**
+ * Classement local: the party's odds for the current turn, as percentages.
+ * Selection turn: each candidate's chance to go through. Final: a place-by-place grid,
+ * one row per candidate, one column per place, each column adding up to 100%.
+ */
+function crowdPanel(d) {
+  const crowd = d.crowd, st = d.state, cm = candMap();
+  if (!crowd || !crowd.rows.length) return '';
+  const pct = (p) => `${Math.round(p * 100)}%`;
+  const head = `<h3 style="margin-top:18px">${t('crowd_title')} <small class="muted">${t('crowd_voters', { n: crowd.voters })}</small></h3>`;
+  if (!crowd.voters) return `${head}<p class="muted">${t('crowd_wait')}</p>`;
+  const who = (c) => `<span class="ph">${photo(c)}</span><span class="nm"><b>${esc(c.name)}</b><small>${esc(c.region)}</small></span>`;
+
+  if (crowd.type === 'FINAL') {
+    const places = crowd.rows[0].places.length;
+    const cols = Array.from({ length: places }, (_, k) => `<span class="ch">${k === 0 ? '👑' : ord(k + 1)}</span>`).join('');
+    const body = crowd.rows.slice(0, 12).map((r) => {
+      const c = cm[r.candidate_id];
+      const rk = liveRank(c); // her real place, once revealed
+      const hi = Math.max(...r.places);
+      const best = hi > Math.min(...r.places) ? r.places.indexOf(hi) : -1; // only when a place stands out
+      const cells = r.places.map((p, k) => {
+        const cls = [k === best ? 'best' : '', rk === k + 1 ? 'hit' : ''].join(' ').trim();
+        return `<span class="cell ${cls}" style="--a:${Math.min(1, p * 1.6).toFixed(2)}">${pct(p)}</span>`;
+      }).join('');
+      return `<div class="cgrid${rk ? ' done' : ''}">${who(c)}${cells}</div>`;
+    }).join('');
+    return `${head}<p class="muted crowd-sub">${t('crowd_final_sub')}</p><div class="crowd"><div class="cgrid hd"><span class="ph"></span><span></span>${cols}</div>${body}</div>`;
+  }
+
+  const mark = (c) => {
+    if (st.phase === 'CLOSED') return liveThrough(c) ? '<span class="ok">✓</span>' : '';
+    if (st.phase === 'IDLE' || st.phase === 'FINAL') return c.status === 'ACTIVE' ? '<span class="ok">✓</span>' : '<span class="neg">✗</span>';
+    return '';
+  };
+  const body = crowd.rows.slice(0, 20).map((r, i) => {
+    const c = cm[r.candidate_id];
+    return `<div class="crow"><span class="cr">${i + 1}</span>${who(c)}
+      <span class="bar"><i style="width:${Math.round(r.p * 100)}%"></i></span>
+      <span class="v">${pct(r.p)}</span><span class="mk">${mark(c)}</span></div>`;
+  }).join('');
+  return `${head}<p class="muted crowd-sub">${t('crowd_select_sub', { n: st.turn_size })}</p><div class="crowd">${body}</div>`;
+}
+
+/* ================= ADMIN ================= */
+function formVal(form, name, dflt) {
+  const f = S.forms[form];
+  return f && f[name] !== undefined ? f[name] : dflt;
+}
+function linkBase() {
+  const st = S.data.state;
+  return st.frontend_url || (location.origin + location.pathname);
+}
+function linkWith(param, value) {
+  const base = linkBase();
+  const extra = qs.get('api') ? '&api=' + encodeURIComponent(qs.get('api')) : '';
+  return base + (base.includes('?') ? '&' : '?') + param + '=' + encodeURIComponent(value) + extra;
+}
+const playerLink = (token) => linkWith('player', token);
+
+async function copyText(label, text) {
+  try { await navigator.clipboard.writeText(text); toast(`${label} copied`); }
+  catch (err) { S.modal = null; showLink(label, text); }
+}
+
+/**
+ * Admin pages. The master admin (?admin=) runs the show and sees every game, one at a time
+ * in the Players and TV tabs. A game admin (?manage=) only gets their game's Players and TV.
+ */
+function renderAdmin() {
+  const d = S.data, st = d.state, master = MODE === 'admin';
+  const pending = d.requests.length;
+  const gname = d.game ? d.game.name : '—';
+  const tabs = master ? [['control', '🎛 Show'], ['games', `🎉 Games (${d.games.length})`]] : [];
+  // Before the first game exists, the master admin only has the show and the games list.
+  if (d.game) tabs.push(['players', `👥 ${master ? esc(gname) : 'Players'} (${d.players.length})${pending ? ` <span class="chip red">${pending} new</span>` : ''}`], ['tv', '📺 TV']);
+  if (!tabs.some((x) => x[0] === S.tab)) S.tab = tabs[0][0];
+  let body;
+  if (S.tab === 'players') body = gamePicker() + adminPlayers();
+  else if (S.tab === 'tv') body = gamePicker() + renderTV(d, true);
+  else if (S.tab === 'games') body = adminGames();
+  else body = adminControl();
+  const chip = master ? `Admin · R${st.round_number}` : `${esc(gname)} · host`;
+  return `${topBar(`<span class="chip gold">${chip}</span>`)}
+    <nav class="tabs">${tabs.map(([k, l]) => `<button class="tab${S.tab === k ? ' on' : ''}" data-act="tab" data-tab="${k}">${l}</button>`).join('')}
+      ${d.party_key ? `<a class="tab" href="${esc(linkWith('tv', d.party_key))}" target="_blank" rel="noopener">↗ TV page</a>` : ''}</nav>
+    <div class="wrap wide">${body}</div>${S.modal ? adminModal() : ''}`;
+}
+
+/** Master admin: which game the Players and TV tabs show. */
+function gamePicker() {
+  const d = S.data;
+  if (MODE !== 'admin' || !d.games || d.games.length < 2) return '';
+  return `<section class="panel row between"><b>Game shown</b>
+    <select id="gamePick" class="inp" style="max-width:320px">${d.games.map((g) => `<option value="${esc(g.game_id)}" ${d.game && g.game_id === d.game.game_id ? 'selected' : ''}>${esc(g.name)} · ${g.players} players</option>`).join('')}</select></section>`;
+}
+
+function switchGame(id) {
+  if (!id || id === S.gameId) return;
+  S.gameId = id; store('mf-game', id);
+  S.modal = null; delete S.forms.game;
+  poll();
+}
+
+/** Master admin: every game, and a form to create one. */
+function adminGames() {
+  const d = S.data, st = d.state;
+  return `<section class="panel"><h2>Games</h2>
+      <p class="muted">Every game follows the show you run from the <b>Show</b> tab. Each one has its own players, sign-up and TV links, entry fee and payout split, managed by its game admin. To play yourself, create a game with your own name and email.</p>
+      ${d.games.length ? '' : '<p><b>No game yet.</b> Create the first one below.</p>'}
+      <div class="scroll-x"><table class="ptable">
+        <tr><th>Game</th><th>Game admin</th><th>Players</th><th>Picks now</th><th>Requests</th><th class="num">Pot</th><th></th></tr>
+        ${d.games.map((g) => `<tr>
+          <td><b>${esc(g.name)}</b>${d.game && g.game_id === d.game.game_id ? ' <span class="chip">shown</span>' : ''}</td>
+          <td>${esc(g.admin_email)}</td>
+          <td>${g.players} <small class="muted">${g.paid} paid</small></td>
+          <td>${st.phase === 'OPEN' ? `${g.picked}/${g.players}` : '–'}</td>
+          <td>${g.requests || ''}</td>
+          <td class="num">${eur(g.pot)}</td>
+          <td><div class="row" style="flex-wrap:nowrap">
+            <button class="btn sm" data-act="openGame" data-id="${esc(g.game_id)}">Open</button>
+            <button class="btn sm danger" data-act="deleteGame" data-id="${esc(g.game_id)}" data-confirm="Delete ${esc(g.name)} and its players?">✕</button>
+          </div></td></tr>`).join('')}
+      </table></div></section>
+    <section class="panel"><h2>New game</h2>
+      <p class="muted">The game admin is also a player in the game. They get an email with their management link, their own player link, and the game’s sign-up and TV links. You can also copy those links from the game’s page.</p>
+      <form data-form="newGame" class="row" style="margin-top:10px;align-items:flex-end">
+        <label class="field">Game name<input name="name" maxlength="30" required placeholder="e.g. Berlin flat" value="${esc(formVal('newGame', 'name', ''))}"></label>
+        <label class="field">Game admin’s name<input name="admin_name" maxlength="30" required value="${esc(formVal('newGame', 'admin_name', ''))}"></label>
+        <label class="field">Game admin’s email<input name="admin_email" type="email" maxlength="254" required value="${esc(formVal('newGame', 'admin_email', ''))}"></label>
+        <label class="field">Email language<select name="lang">${Object.entries({ fr: 'French', de: 'German', en: 'English' }).map(([k, l]) => `<option value="${k}" ${formVal('newGame', 'lang', 'fr') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <button class="btn primary" type="submit">Create & email links</button>
+      </form></section>`;
+}
+
+function adminControl() {
+  const d = S.data, st = d.state, cm = candMap();
+  const alive = cands().filter((c) => c.status === 'ACTIVE');
+  const players = d.games.reduce((n, g) => n + g.players, 0);
+  const picked = d.games.reduce((n, g) => n + g.picked, 0);
+  const perGame = d.games.length > 1 ? ` (${d.games.map((g) => `${esc(g.name)} ${g.picked}/${g.players}`).join(' · ')})` : '';
+  const what = st.turn_type === 'FINAL' ? 'final turn: players rank their Top 5' : `selection turn: players pick the ${st.turn_size} who go through`;
+  let action;
+
+  if (st.phase === 'IDLE') {
+    const maxSize = alive.length - 1;
+    action = `<h2>${st.round_number ? `Turn ${st.round_number} results are in` : 'Ready when the show starts'}</h2>
+      <p class="muted">When the show is about to announce a cut, open a <b>selection turn</b> with the number of candidates who will go through. For the final reveal, open the <b>final turn</b>: players rank their Top 5.</p>
+      <form data-form="newTurn" class="row" style="align-items:flex-end">
+        <label class="field">How many go through?<input name="size" type="number" inputmode="numeric" min="5" max="${maxSize}" required value="${esc(formVal('newTurn', 'size', ''))}" placeholder="e.g. 15"></label>
+        <button class="btn primary big" type="submit" ${alive.length > 5 ? '' : 'disabled'}>▸ Open selection turn</button>
+      </form>
+      <div class="row" style="margin-top:12px"><button class="btn gold big" data-act="openFinal" data-confirm="Tap again: open the final turn" ${alive.length >= 5 ? '' : 'disabled'}>★ Open final turn (rank 5)</button></div>
+      ${st.round_number ? `<div class="row" style="margin-top:12px"><button class="btn danger sm" data-act="undoTurn" data-confirm="Tap again: undo turn ${st.round_number} results">↶ Undo last results</button><small>Restores the candidates eliminated in turn ${st.round_number} so you can fix the selection.</small></div>` : ''}`;
+  } else if (st.phase === 'OPEN') {
+    action = `<h2>Turn ${st.round_number}: picks are ${st.locked ? 'frozen' : 'open'}</h2>
+      <p class="muted">This is a ${what}. <b>${picked}/${players}</b> players have picks${perGame}. Press <b>Close turn</b> right before the show reveals the result: picks freeze and you enter what happened.</p>
+      <div class="row">
+        <button class="btn primary big" data-act="closeTurn" data-confirm="Tap again: close picks now">⏹ Close turn</button>
+        <button class="btn danger sm" data-act="cancelTurn" data-confirm="Tap again: drop this turn and its picks">Cancel turn</button>
+      </div>`;
+  } else if (st.phase === 'CLOSED' && st.turn_type === 'SELECT') {
+    const sel = new Set(S.sel);
+    const n = st.turn_size;
+    action = `<div class="row between"><h2>Who goes through? (turn ${st.round_number})</h2><span class="chip ${S.sel.length === n ? 'green' : 'red'}">${S.sel.length} / ${n}</span></div>
+      <p class="muted">Picks are closed. Tap the ${n} candidates who go through; tap again to un-select.</p>
+      ${S.sel.length >= n ? `<div class="banner lock">All ${n} places are taken. Tap a selected candidate to free one before choosing another.</div>` : ''}
+      <div class="row"><button class="btn sm" data-act="selNone">Clear</button></div>
+      <div class="grid">${alive.map((c) => `<button class="card ${sel.has(c.candidate_id) ? 'on' : S.sel.length >= n ? 'dim blocked' : 'dim'}" data-act="toggleSel" data-id="${esc(c.candidate_id)}" ${!sel.has(c.candidate_id) && S.sel.length >= n ? 'disabled' : ''}>
+        <div class="img">${photo(c)}</div>${sel.has(c.candidate_id) ? '<span class="badge">✓</span>' : ''}<div class="cap"><b>${esc(c.name)}</b><small>${esc(c.region)}</small></div></button>`).join('')}</div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary big" data-act="validateTurn" data-confirm="Tap again: ${n} go through" ${S.sel.length === n ? '' : 'disabled'}>✓ Validate results</button>
+        <button class="btn ghost" data-act="reopenTurn">Reopen picks</button>
+      </div>`;
+  } else if (st.phase === 'CLOSED') {
+    const n = st.picks;
+    const placeOf = (idx) => n - idx;
+    const idxOf = Object.fromEntries(S.rank.map((id, i) => [id, i]));
+    const nextPlace = S.rank.length < n ? placeOf(S.rank.length) : null;
+    const list = [];
+    for (let p = 1; p <= n; p++) {
+      const id = S.rank[n - p], c = cm[id];
+      list.push(`<li><span class="p">${p === 1 ? '👑 1st' : ord(p)}</span>${c ? `<span class="ph">${photo(c)}</span><span><b>${esc(c.name)}</b> <small>${esc(c.region)}</small></span>` : '<span class="muted">—</span>'}</li>`);
+    }
+    action = `<div class="row between"><h2>Final ranking</h2><span class="chip ${S.rank.length === n ? 'green' : 'red'}">${S.rank.length} / ${n}</span></div>
+      <p class="muted">Picks are closed. Tap the ${n} finalists in the order the show announces them: <b>last place first, Miss France last</b>. Tap again to remove a mistake. ${nextPlace ? `Next tap = <b style="color:var(--gold2)">${nextPlace === 1 ? '👑 Miss France' : ord(nextPlace) + ' place'}</b>.` : '<b style="color:var(--good)">All places assigned.</b>'}</p>
+      ${nextPlace ? '' : `<div class="banner lock">All ${n} places are assigned. Tap a finalist to remove her before choosing another.</div>`}
+      <div class="grid">${alive.map((c) => {
+        const i = idxOf[c.candidate_id];
+        const on = i !== undefined;
+        return `<button class="card ${on ? 'ranked' : nextPlace ? '' : 'dim blocked'}" data-act="toggleRank" data-id="${esc(c.candidate_id)}" ${!on && !nextPlace ? 'disabled' : ''}>
+          <div class="img">${photo(c)}</div>${on ? `<span class="badge">${placeOf(i) === 1 ? '👑' : ord(placeOf(i))}</span>` : ''}<div class="cap"><b>${esc(c.name)}</b><small>${esc(c.region)}</small></div></button>`;
+      }).join('')}</div>
+      <ul class="ranklist">${list.join('')}</ul>
+      <div class="row" style="margin-top:14px">
+        <button class="btn gold big" data-act="validateFinal" data-confirm="Tap again to lock the final results" ${S.rank.length === n ? '' : 'disabled'}>🏆 Validate final results</button>
+        <button class="btn ghost" data-act="reopenTurn">Reopen picks</button>
+      </div>`;
+  } else {
+    const ranked = cands().filter((c) => c.final_rank).sort((a, b) => a.final_rank - b.final_rank);
+    action = `<h2>🏆 Final results locked</h2>
+      <ul class="ranklist">${ranked.map((c) => `<li><span class="p">${c.final_rank === 1 ? '👑 1st' : ord(c.final_rank)}</span><span class="ph">${photo(c)}</span><span><b>${esc(c.name)}</b> <small>${esc(c.region)}</small></span></li>`).join('')}</ul>
+      <div class="row" style="margin-top:12px"><button class="btn danger sm" data-act="reopenFinal" data-confirm="Tap again to reopen the final ranking">↶ Reopen final ranking</button></div>`;
+  }
+
+  const lb = d.leaderboard;
+  return `
+    <section class="panel"><div class="row between">
+      <div class="row">${st.round_number ? `<span class="chip gold">Turn ${st.round_number}${st.turn_type === 'FINAL' ? ' · final' : st.turn_size ? ' · ' + st.turn_size + ' go through' : ''}</span>` : '<span class="chip">No turn yet</span>'}<span class="chip ${st.phase === 'OPEN' && !st.locked ? 'green' : 'red'}">${st.phase}${st.round_locked ? ' · frozen' : ''}</span>
+        <small>${players} players in ${d.games.length} game${d.games.length > 1 ? 's' : ''}</small></div>
+      ${st.phase === 'OPEN' ? `<button class="btn sm ${st.round_locked ? 'danger' : ''}" data-act="lock">${st.round_locked ? '🔓 Unfreeze picks' : '🔒 Freeze picks'}</button>` : ''}
+    </div></section>
+    <section class="panel">${action}</section>
+    ${gamePicker()}
+    ${!d.game ? '<section class="panel"><p class="muted">No game yet: create one in the <b>Games</b> tab, then share its sign-up link.</p></section>' : `<section class="panel"><h2>Live leaderboard · ${esc(d.game.name)}</h2><div class="scroll-x"><table class="lb">
+      <tr><th>#</th><th>Player</th><th>Picks (turn ${st.round_number})</th><th class="num">Points</th><th class="num">Still possible</th><th class="num">Score</th><th class="num">Payout</th></tr>
+      ${lb.map((r) => `<tr><td>${r.rank}</td><td>${esc(r.name)}${r.paid ? '' : ' <small class="muted">unpaid</small>'}</td><td>${thumbs(r.picks)}</td><td class="num">${r.points}</td><td class="num muted">${r.potential ? '+' + r.potential : '–'}</td><td class="num"><b>${r.score}</b></td><td class="num">${r.payout ? eur(r.payout) : '–'}</td></tr>`).join('')}
+    </table></div></section>`}
+    <details class="panel" data-key="cands" ${S.open.cands ? 'open' : ''}><summary>Candidates · manual fixes</summary>
+      <p class="muted">Use this only to correct a mistake; normal cuts go through the turn results.</p>
+      <div class="scroll-x"><table class="ptable"><tr><th></th><th>Name</th><th>Region</th><th>Status</th><th>Final</th><th></th></tr>
+      ${cands().map((c) => `<tr><td><div class="thumbs"><span class="t">${photo(c)}</span></div></td><td>${esc(c.name)}</td><td class="muted">${esc(c.region)}</td>
+        <td>${c.status === 'ACTIVE' ? '<span class="chip green">Active</span>' : `<span class="chip red">Out ${esc(c.eliminated_in)}</span>`}</td><td>${c.final_rank ? ord(c.final_rank) : ''}</td>
+        <td><button class="btn sm" data-act="candStatus" data-id="${esc(c.candidate_id)}" data-to="${c.status === 'ACTIVE' ? 'ELIMINATED' : 'ACTIVE'}">${c.status === 'ACTIVE' ? 'Eliminate' : 'Restore'}</button></td></tr>`).join('')}
+      </table></div></details>
+    <details class="panel" data-key="cfg" ${S.open.cfg ? 'open' : ''}><summary>Settings</summary>
+      <form data-form="cfg" class="stack" style="margin-top:12px">
+        <p class="muted" style="margin:0">These apply to every game. Each game’s entry fee and payout split are on its page.</p>
+        <div class="row">
+          <label class="field">Points per right pick in a selection turn<input name="select_points" inputmode="decimal" value="${esc(formVal('cfg', 'select_points', st.select_points))}"></label>
+        </div>
+        <label class="field">Public URL of index.html (for player links; blank = this page)<input name="frontend_url" placeholder="https://your-site.netlify.app/" value="${esc(formVal('cfg', 'frontend_url', st.frontend_url || ''))}"></label>
+        <div><button class="btn primary" type="submit">Save settings</button></div>
+      </form></details>
+    <details class="panel" data-key="danger" ${S.open.danger ? 'open' : ''}><summary>Danger zone</summary>
+      <p class="muted">Reset deletes every submission in every game and puts all candidates back in the race. Games, players and settings are kept.</p>
+      <button class="btn danger" data-act="resetGame" data-confirm="Tap again to wipe the game">Reset game</button></details>`;
+}
+
+function thumbs(picks) {
+  const cm = candMap();
+  if (!picks) return '';
+  if (picks.length > 5) return `<small>${picks.filter(Boolean).length} picks</small>`;
+  return `<div class="thumbs">${picks.map((id, i) => { const c = cm[id]; return c ? `<span class="t${c.status === 'ELIMINATED' ? ' x' : ''}" title="${i + 1}. ${esc(c.name)}">${photo(c)}<i>${i + 1}</i></span>` : `<span class="t"></span>`; }).join('')}</div>`;
+}
+
+function adminPlayers() {
+  const d = S.data, st = d.state, g = d.game, master = MODE === 'admin';
+  if (!g) return '<section class="panel"><p class="muted">No game yet: create one in the Games tab.</p></section>';
+  const subs = {};
+  (d.submissions || []).forEach((s) => { (subs[s.player_id] = subs[s.player_id] || {})[s.round] = s; });
+  const lbById = Object.fromEntries(d.leaderboard.map((r) => [r.player_id, r]));
+  const reqs = d.requests.slice().sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  const host = d.players.find((p) => p.player_id === g.admin_player_id);
+  const fv = (k, v) => esc(formVal('game', k, v));
+  return `
+    ${reqs.length ? `<section class="panel"><h2>🙋 Join requests (${reqs.length})</h2>
+      <p class="muted">Approving emails the person their link, then deletes their email address. Requests expire after 7 days.</p>
+      <div class="scroll-x"><table class="ptable">
+        <tr><th>Name</th><th>Email</th><th>Asked</th><th></th></tr>
+        ${reqs.map((r) => `<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.email)}</td><td><small class="muted">${esc(new Date(r.created_at).toLocaleString())}</small></td>
+          <td><div class="row" style="flex-wrap:nowrap">
+            <button class="btn sm primary" data-act="adminApprove" data-id="${esc(r.request_id)}">✓ Approve</button>
+            <button class="btn sm danger" data-act="adminReject" data-id="${esc(r.request_id)}" data-confirm="Reject?">✕</button>
+          </div></td></tr>`).join('')}
+      </table></div></section>` : ''}
+    <section class="panel"><h2>Links</h2>
+      <p class="muted">Send the sign-up link to your guests: they ask to join, and the game admin gets an email to approve them. Put the TV link on the TV.</p>
+      <div class="row">
+        <button class="btn" data-act="copyInvite" data-which="join">🔗 Copy sign-up link</button>
+        <button class="btn" data-act="copyInvite" data-which="tv">📺 Copy TV link</button>
+        ${host ? `<button class="btn" data-act="copyLink" data-id="${esc(host.player_id)}">👑 ${master ? `${esc(host.name)}’s player link` : 'My player link'}</button>` : ''}
+        ${master ? `<button class="btn" data-act="copyManage">🛠 Copy game admin link</button>` : ''}
+        ${master ? `<button class="btn" data-act="resendMail" data-confirm="Tap again: email the links to ${esc(g.admin_email)}">✉ Email links to game admin</button>` : ''}
+      </div>
+      <small>Links use ${esc(linkBase())}</small></section>
+    <section class="panel"><h2>Game settings</h2>
+      <form data-form="game" class="stack" style="margin-top:10px">
+        <div class="row">
+          <label class="field">Game name<input name="name" maxlength="30" value="${fv('name', g.name)}"></label>
+          <label class="field">Entry fee (€)<input name="buy_in_eur" inputmode="decimal" value="${fv('buy_in_eur', g.buy_in_eur)}"></label>
+          <label class="field">Payout split (%)<input name="payout_split" value="${fv('payout_split', g.payout_split.join(','))}"></label>
+        </div>
+        ${master ? `<div class="row">
+          <label class="field">Game admin’s email (sign-up requests go here)<input name="admin_email" type="email" required value="${fv('admin_email', g.admin_email)}"></label>
+          <label class="field">Their email language<select name="admin_lang">${Object.entries({ fr: 'French', de: 'German', en: 'English' }).map(([k, l]) => `<option value="${k}" ${formVal('game', 'admin_lang', g.admin_lang) === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        </div>` : ''}
+        <small class="muted">Pot: ${d.pot.paid_players} paid × ${eur(g.buy_in_eur)} = <b>${eur(d.pot.total)}</b>, split ${g.payout_split.join(' / ')} %.</small>
+        <div><button class="btn primary" type="submit">Save</button></div>
+      </form></section>
+    <section class="panel"><h2>Add a player by hand</h2>
+      <form data-form="add" class="row" style="margin-top:10px;align-items:flex-end">
+        <label class="field">Name<input name="name" maxlength="30" required value="${esc(formVal('add', 'name', ''))}"></label>
+        <label class="row" style="gap:6px;min-height:42px"><input type="checkbox" name="paid" ${formVal('add', 'paid', false) ? 'checked' : ''}> Paid</label>
+        <button class="btn primary" type="submit">Add & copy link</button>
+      </form></section>
+    <section class="panel"><h2>Players</h2>
+      <div class="scroll-x"><table class="ptable">
+        <tr><th>Player</th><th>Paid</th>${master ? `<th>Picks (turn ${st.round_number})</th>` : ''}<th>Points</th><th></th></tr>
+        ${d.players.map((p) => {
+          const s = (subs[p.player_id] || {})[st.active_round];
+          const lb = lbById[p.player_id] || {};
+          const isHost = p.player_id === g.admin_player_id;
+          return `<tr>
+            <td><b>${esc(p.name)}</b>${isHost ? ' <span class="chip gold">host</span>' : ''}<br><small>${esc(p.player_id)}</small></td>
+            <td><button class="btn sm ${p.paid ? '' : 'danger'}" data-act="togglePaid" data-id="${esc(p.player_id)}">${p.paid ? '✓ Paid' : 'Unpaid'}</button></td>
+            ${master ? `<td>${s ? thumbs(s.picks) : '<small class="muted">none</small>'}</td>` : ''}
+            <td>${lb.points || 0}</td>
+            <td><div class="row" style="flex-wrap:nowrap">
+              <button class="btn sm" data-act="copyLink" data-id="${esc(p.player_id)}">🔗 Link</button>
+              <button class="btn sm" data-act="edit" data-id="${esc(p.player_id)}">✎ ${master ? 'Edit' : 'Rename'}</button>
+              ${master || !isHost ? `<button class="btn sm danger" data-act="deletePlayer" data-id="${esc(p.player_id)}" data-confirm="Delete?">✕</button>` : ''}
+            </div></td></tr>`;
+        }).join('')}
+      </table></div></section>`;
+}
+
+function openModal(playerId, round) {
+  const d = S.data;
+  const p = d.players.find((x) => x.player_id === playerId);
+  // Game admins play too: they rename players but never see or change picks.
+  round = MODE !== 'admin' ? '' : round || (d.state.round_number ? d.state.active_round : '');
+  const s = round && d.submissions.find((x) => x.player_id === playerId && x.round === round);
+  const final = round === d.state.active_round && d.state.turn_type === 'FINAL';
+  const picks = s ? s.picks.slice() : [];
+  if (final) while (picks.length < 5) picks.push('');
+  S.modal = { player_id: playerId, name: p.name, round, final, picks: final ? picks : picks.filter(Boolean) };
+  render();
+}
+
+function adminModal() {
+  const m = S.modal, d = S.data, st = d.state;
+  const rounds = []; if (MODE === 'admin') for (let i = 1; i <= st.round_number; i++) rounds.push('R' + i);
+  const opts = (sel) => `<option value="">—</option>` + cands().map((c) => `<option value="${esc(c.candidate_id)}" ${c.candidate_id === sel ? 'selected' : ''}>${esc(c.name)} · ${esc(c.region)}${c.status === 'ELIMINATED' ? ' (out)' : ''}</option>`).join('');
+  const picks = !m.round ? '' : m.final
+    ? m.picks.map((id, i) => `<label class="field">${i + 1}. ${rankLabel(i)}<select data-m="pick" data-i="${i}">${opts(id)}</select></label>`).join('')
+    : `<small class="muted">Picks for turn ${roundNumOf(m.round)} (${m.picks.length} selected), any order:</small>
+       <div class="checks">${cands().map((c) => `<label><input type="checkbox" data-m="sel" value="${esc(c.candidate_id)}" ${m.picks.includes(c.candidate_id) ? 'checked' : ''}> ${esc(c.name)} <small class="muted">${esc(c.region)}</small></label>`).join('')}</div>`;
+  return `<div class="modal-bg" data-act="closeModal"><div class="modal stack" data-act="noop">
+    <div class="row between"><h2>Edit ${esc(m.name)}</h2><button class="ib" data-act="closeModal" aria-label="Close">✕</button></div>
+    <div class="row">
+      ${rounds.length ? `<label class="field">Turn<select data-m="round">${rounds.map((r) => `<option value="${r}" ${r === m.round ? 'selected' : ''}>Turn ${roundNumOf(r)}</option>`).join('')}</select></label>` : ''}
+      <label class="field">Name<input data-m="name" maxlength="30" value="${esc(m.name)}"></label>
+    </div>
+    <small class="muted">Renaming changes the player’s link (their name is inside it). Send them the new one.</small>
+    ${picks}
+    <div class="row"><button class="btn primary" data-act="saveModal">Save</button><button class="btn ghost" data-act="closeModal">Cancel</button></div>
+  </div></div>`;
+}
+const roundNumOf = (r) => +String(r).replace(/\D/g, '');
+
+/* ================= EVENTS ================= */
+const confirmTimers = new WeakMap();
+function confirmed(btn) {
+  if (!btn.dataset.confirm) return true;
+  if (btn.classList.contains('confirming')) { btn.classList.remove('confirming'); return true; }
+  btn.dataset.label = btn.innerHTML;
+  btn.classList.add('confirming');
+  btn.textContent = btn.dataset.confirm;
+  confirmTimers.set(btn, setTimeout(() => {
+    btn.classList.remove('confirming');
+    btn.innerHTML = btn.dataset.label;
+    if (S.pendingRender) render();
+  }, 4000));
+  return false;
+}
+
+app.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const a = el.dataset.act, id = el.dataset.id, i = +el.dataset.i;
+  if (a === 'noop') { e.stopPropagation(); return; }
+  if (!confirmed(el)) return;
+  const st = S.data && S.data.state;
+
+  switch (a) {
+    // player
+    case 'slot': if (!st.locked && isFinalTurn()) { S.selSlot = S.selSlot === i ? -1 : i; render(); } break;
+    case 'pick': if (st.phase === 'OPEN' && !st.locked) (isFinalTurn() ? pickCandidate(id) : toggleSelect(id)); break;
+    case 'up': moveSlot(i, -1); break;
+    case 'down': moveSlot(i, 1); break;
+    case 'lang': setLang(el.dataset.lang); store('mf-lang', LANG); render(); break;
+    // admin
+    case 'tab': S.tab = el.dataset.tab; render(); break;
+    case 'lock': act({ action: 'setLock', locked: !st.round_locked }, st.round_locked ? 'Picks unlocked' : 'Picks frozen'); break;
+    case 'openFinal': act({ action: 'newTurn', type: 'FINAL' }, 'Final turn open: players rank their Top 5'); break;
+    case 'closeTurn': act({ action: 'closeTurn' }, 'Picks closed: enter the results'); break;
+    case 'reopenTurn': act({ action: 'reopenTurn' }, 'Picks reopened'); break;
+    case 'cancelTurn': act({ action: 'cancelTurn' }, 'Turn cancelled'); break;
+    case 'undoTurn': act({ action: 'undoTurn' }, 'Results undone: fix the selection'); break;
+    case 'reopenFinal': act({ action: 'reopenFinal' }, 'Final ranking reopened'); break;
+    case 'resetGame': act({ action: 'resetGame' }, 'Game reset'); break;
+    case 'selNone': S.sel = []; pushReveal(); render(); break;
+    case 'toggleSel':
+      if (S.sel.includes(id)) S.sel = S.sel.filter((x) => x !== id);
+      else if (S.sel.length < st.turn_size) S.sel = S.sel.concat(id);
+      else { toast(`Already ${st.turn_size} selected. Tap one to remove it first.`); break; }
+      pushReveal(); render(); break;
+    case 'toggleRank':
+      if (S.rank.includes(id)) S.rank = S.rank.filter((x) => x !== id);
+      else if (S.rank.length < st.picks) S.rank = S.rank.concat(id);
+      else { toast('All places are assigned. Tap a finalist to remove her first.'); break; }
+      pushReveal(); render(); break;
+    case 'validateTurn': {
+      const r = await act({ action: 'validateTurn', qualified: S.sel }, (d) => `Turn ${d.state.round_number} results saved · ${d.result.eliminated} eliminated`);
+      break;
+    }
+    case 'validateFinal': await act({ action: 'validateFinal', ranking: S.rank }, '🏆 Final results locked'); break;
+    case 'candStatus': act({ action: 'setCandidate', candidate_id: id, status: el.dataset.to }); break;
+    case 'togglePaid': { const p = S.data.players.find((x) => x.player_id === id); act({ action: 'updatePlayer', player_id: id, paid: !p.paid }); break; }
+    case 'deletePlayer': act({ action: 'deletePlayer', player_id: id }, 'Player deleted'); break;
+    case 'openGame': S.tab = 'players'; if (id === S.gameId) render(); else switchGame(id); break;
+    case 'deleteGame': act({ action: 'deleteGame', game_id: id }, 'Game deleted'); break;
+    case 'copyManage': copyText('Game admin link', linkWith('manage', S.data.game.manage_token)); break;
+    case 'resendMail': act({ action: 'sendManagerMail', game_id: S.data.game.game_id }, 'Links emailed to the game admin'); break;
+    case 'copyLink': {
+      const p = S.data.players.find((x) => x.player_id === id);
+      copyText(`Link for ${p.name}`, playerLink(p.token));
+      break;
+    }
+    case 'copyInvite':
+      copyText(el.dataset.which === 'tv' ? 'TV link' : 'Sign-up link', linkWith(el.dataset.which, S.data.party_key));
+      break;
+    case 'adminApprove': {
+      const r = await decide('approveRequest', id);
+      if (r) toast(`${r.result.name} approved · link emailed`);
+      break;
+    }
+    case 'adminReject': if (await decide('rejectRequest', id)) toast('Request rejected'); break;
+    // approval page (from the email)
+    case 'approveReq':
+    case 'rejectReq': {
+      const ap = S.approval;
+      ap.busy = true; render();
+      const r = await decide(a === 'approveReq' ? 'approveRequest' : 'rejectRequest', null, ap.name);
+      ap.busy = false;
+      if (r) { ap.done = a === 'approveReq' ? 'approved' : 'rejected'; if (r.result.name) ap.name = r.result.name; }
+      render();
+      break;
+    }
+    case 'edit': openModal(id); break;
+    case 'closeModal': if (e.target === el || el.tagName === 'BUTTON') { S.modal = null; render(); } break;
+    case 'saveModal': {
+      const m = S.modal;
+      const pl = S.data.players.find((x) => x.player_id === m.player_id);
+      if (m.name !== pl.name) {
+        const u = await act({ action: 'updatePlayer', player_id: m.player_id, name: m.name });
+        if (u && u.result.renamed) copyText(`New link for ${m.name}`, playerLink(u.result.token));
+      }
+      const r = m.round ? await act({ action: 'overrideSubmission', player_id: m.player_id, round: m.round, picks: m.picks }, 'Saved') : true;
+      if (r) { S.modal = null; render(); }
+      break;
+    }
+  }
+});
+
+function showLink(name, link) {
+  const bg = document.createElement('div');
+  bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal stack"><h2>Link for ${esc(name)}</h2><input class="inp" readonly value="${esc(link)}"><button class="btn primary">Done</button></div>`;
+  document.body.appendChild(bg);
+  const inp = bg.querySelector('input'); inp.focus(); inp.select();
+  bg.querySelector('button').onclick = () => bg.remove();
+}
+
+// modal + form field tracking (so a poll re-render never loses what you typed)
+app.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.id === 'gamePick') return;
+  if (t.hasAttribute('data-approve-name') && S.approval) { S.approval.name = t.value; return; }
+  if (t.dataset.m && S.modal) {
+    if (t.dataset.m === 'pick') S.modal.picks[+t.dataset.i] = t.value;
+    else if (t.dataset.m === 'sel') { S.modal.picks = t.checked ? S.modal.picks.concat(t.value) : S.modal.picks.filter((x) => x !== t.value); render(); return; }
+    else S.modal[t.dataset.m] = t.value;
+    if (t.dataset.m === 'round') openModal(S.modal.player_id, t.value);
+    return;
+  }
+  const f = t.form && t.form.dataset.form;
+  if (f && t.name) { S.forms[f] = S.forms[f] || {}; S.forms[f][t.name] = t.type === 'checkbox' ? t.checked : t.value; }
+});
+app.addEventListener('change', (e) => {
+  if (e.target.id === 'gamePick') { e.target.blur(); switchGame(e.target.value); }
+});
+app.addEventListener('toggle', (e) => { if (e.target.dataset && e.target.dataset.key) S.open[e.target.dataset.key] = e.target.open; }, true);
+
+app.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target, kind = form.dataset.form;
+  const fd = Object.fromEntries(new FormData(form).entries());
+  document.activeElement && document.activeElement.blur();
+  if (kind === 'register') {
+    S.join = { sending: true }; render();
+    let d = null;
+    try { d = await apiPost({ action: 'register', name: fd.name.trim(), email: fd.email.trim(), lang: LANG }); } catch (err) { /* network */ }
+    S.join = d && d.ok ? { done: true, email: fd.email.trim() } : {};
+    if (!(d && d.ok)) toast(t('join_fail'), true);
+    render();
+    return;
+  }
+  if (kind === 'newTurn') {
+    const r = await act({ action: 'newTurn', type: 'SELECT', size: Number(fd.size) }, (d) => `Turn ${d.state.round_number} open: players pick ${d.state.turn_size}`);
+    if (r) { delete S.forms.newTurn; render(); }
+    return;
+  }
+  if (kind === 'cfg') {
+    const r = await act(Object.assign({ action: 'updateConfig' }, fd), 'Settings saved');
+    if (r) { delete S.forms.cfg; render(); }
+  }
+  if (kind === 'game') {
+    const r = await act(Object.assign({ action: 'updateGame' }, fd), 'Game saved');
+    if (r) { delete S.forms.game; render(); }
+    return;
+  }
+  if (kind === 'newGame') {
+    const r = await act(Object.assign({ action: 'createGame' }, fd), `Game created · links emailed to ${fd.admin_email}`);
+    if (r) { delete S.forms.newGame; render(); }
+    return;
+  }
+  if (kind === 'add') {
+    const r = await act({ action: 'addPlayer', name: fd.name, paid: !!fd.paid });
+    if (r) { delete S.forms.add; render(); copyText(`Link for ${fd.name}`, playerLink(r.result.token)); }
+  }
+});
+
+/* ================= START ================= */
+setLang(pickLang());
+render();
+if (MODE === 'approve') loadApproval();
+else if (['admin', 'manage', 'player', 'tv'].includes(MODE)) poll();
+</script>
+</body>
+</html>
